@@ -357,3 +357,151 @@
   clip-path: inset(50%);
   white-space: nowrap;
 }
+
+/* ---- the vehicle file ---------------------------------------------------------------------- */
+.bd-grid {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.bd-card.is-link {
+  background: var(--ap-card);
+  text-decoration: none;
+  color: inherit;
+  height: 100%;
+}
+.bd-card.is-link:hover {
+  border-color: var(--ap-outline);
+}
+.bd-card.is-link:focus-visible {
+  outline: 2px solid var(--ap-accent);
+  outline-offset: 2px;
+}
+
+.bd-dl {
+  display: grid;
+  grid-template-columns: minmax(96px, auto) 1fr;
+  gap: 6px 16px;
+  margin: 0;
+  font-size: 14px;
+}
+.bd-dl dt {
+  color: var(--ap-text-2);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  align-self: center;
+}
+.bd-dl dd {
+  margin: 0;
+}
+
+.bd-shots {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.bd-shot {
+  margin: 0;
+  font-size: 12px;
+  color: var(--ap-text-2);
+}
+.bd-shot-box {
+  aspect-ratio: 4 / 3;
+  border: 1px dashed var(--ap-line);
+  border-radius: 10px;
+  background: var(--ap-closed);
+  margin-bottom: 6px;
+}
+
+/* ---- settings ------------------------------------------------------------------------------ */
+.bd-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.bd-form-row {
+  display: grid;
+  grid-template-columns: minmax(90px, 1fr) 2fr;
+  gap: 12px;
+}
+.bd-hours {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.bd-hours-row {
+  display: grid;
+  grid-template-columns: minmax(84px, auto) 1fr 1fr;
+  align-items: center;
+  gap: 10px;
+}
+.bd-hours-day {
+  font-size: 14px;
+}
+/* The column heads carry "von" and "bis" once; each field keeps its own label for a screen
+   reader, where it reads as the day it belongs to. */
+.bd-hours-row .ap-field-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.bd-hours-head span {
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ap-text-2);
+}
+.bd-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 16px;
+  flex-wrap: wrap;
+}
+.bd-btn.is-primary {
+  margin-top: 0;
+  background: var(--ap-primary-bg);
+  color: var(--ap-primary-fg);
+  border-color: var(--ap-primary-bg);
+}
+.bd-btn.is-primary:hover {
+  background: #1d1d1d;
+}
+.bd-saved {
+  font-size: 13px;
+  color: var(--ap-ok-text);
+}
+
+/* ---- the three figures --------------------------------------------------------------------- */
+.bd-kpis {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+.bd-kpi {
+  background: var(--ap-card);
+  border: 1px solid var(--ap-line);
+  border-radius: var(--ap-radius);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.bd-kpi-value {
+  font-family: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  font-size: 34px;
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+.bd-kpi-label {
+  font-size: 14px;
+  font-weight: 500;
+}
