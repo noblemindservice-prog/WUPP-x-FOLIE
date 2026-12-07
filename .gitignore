@@ -1,5 +1,27 @@
-node_modules/
-.DS_Store
-Thumbs.db
+# env
 .env
 .env.local
+.env.*.local
+PASTE-SERVICE-ROLE-KEY-HERE.txt
+
+# deps / build
+node_modules/
+.next/
+out/
+dist/
+.turbo/
+*.tsbuildinfo
+
+# tooling
+.vercel/
+.supabase/
+coverage/
+playwright-report/
+test-results/
+.lighthouseci/
+
+# os / editor
+.DS_Store
+Thumbs.db
+
+.superpowers/

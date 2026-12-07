@@ -1,0 +1,7 @@
+node_modules
+.next
+docs/design-export
+docs/reference
+pnpm-lock.yaml
+public/media
+supabase/.temp
