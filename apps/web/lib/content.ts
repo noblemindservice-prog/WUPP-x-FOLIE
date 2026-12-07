@@ -112,6 +112,8 @@ export interface Content {
     copyright: string;
     headings: { nav: string; contact: string; hours: string; social: string };
     closed: string;
+    /** shown in place of the week when the studio has not published its hours */
+    hoursUnknown: string;
   };
   sticky: { label: string; href: string };
 }
@@ -329,14 +331,6 @@ const de: Content = {
         tags: ['Lackschutz', 'Detail'],
         art: { kind: 'photo', src: media.wrapDetail, alt: 'Folie wird von Hand verlegt' },
       },
-      {
-        n: '04',
-        year: '2026',
-        film: 'Struktur',
-        title: 'Dach und Spiegel',
-        tags: ['Teilfolierung'],
-        art: { kind: 'panel', name: 'chrome' },
-      },
     ],
   },
   faq: {
@@ -370,7 +364,7 @@ const de: Content = {
     copy: 'Drei Gründe, warum Ihr Fahrzeug bei uns in den besten Händen ist.',
     headline: 'Premium-Folien. Alles aus einer Hand.',
     years: 'Im Tal zu Hause',
-    art: { kind: 'panel', name: 'chrome' },
+    art: { kind: 'photo', src: media.wrapDetail, alt: 'Folie wird von Hand verlegt' },
   },
   footer: {
     navigation: [
@@ -382,6 +376,7 @@ const de: Content = {
     copyright: 'Alle Rechte vorbehalten.',
     headings: { nav: 'Navigation', contact: 'Kontakt', hours: 'Öffnungszeiten', social: 'Social' },
     closed: 'geschlossen',
+    hoursUnknown: 'Öffnungszeiten auf Anfrage',
   },
   sticky: { label: 'Besichtigung buchen', href: '/termin' },
 };
@@ -574,14 +569,6 @@ const en: Content = {
         tags: ['Protection', 'Detail'],
         art: { kind: 'photo', src: media.wrapDetail, alt: 'Film being laid by hand' },
       },
-      {
-        n: '04',
-        year: '2026',
-        film: 'Textured',
-        title: 'Roof and mirrors',
-        tags: ['Partial wrap'],
-        art: { kind: 'panel', name: 'chrome' },
-      },
     ],
   },
   faq: {
@@ -615,7 +602,7 @@ const en: Content = {
     copy: 'Three reasons your car is in good hands here.',
     headline: 'Premium films. Everything under one roof.',
     years: 'At home in the valley',
-    art: { kind: 'panel', name: 'chrome' },
+    art: { kind: 'photo', src: media.wrapDetail, alt: 'Film being laid by hand' },
   },
   footer: {
     navigation: [
@@ -627,6 +614,7 @@ const en: Content = {
     copyright: 'All rights reserved.',
     headings: { nav: 'Navigation', contact: 'Contact', hours: 'Opening hours', social: 'Social' },
     closed: 'closed',
+    hoursUnknown: 'Opening hours on request',
   },
   sticky: { label: 'Book an inspection', href: '/termin' },
 };

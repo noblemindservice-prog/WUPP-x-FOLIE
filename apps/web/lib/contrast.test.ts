@@ -28,3 +28,28 @@ describe('the brand reads on both surfaces', () => {
     expect(css).not.toMatch(/--red\s*:/);
   });
 });
+
+/**
+ * A filled accent — a button on hover, the cursor disc, the cookie bar's primary — needs a
+ * foreground chosen with it, not inherited. globals.css pairs the two per surface; these read
+ * the pair back out of the stylesheet so a later recolour cannot quietly break the pairing.
+ */
+describe('the filled accent carries its own foreground', () => {
+  const globals = readFileSync(new URL('../app/globals.css', import.meta.url), 'utf8');
+  const pair = (surface: string) => {
+    const block = globals.match(new RegExp(`\\.surface-${surface}\\s*\\{([^}]*)\\}`))![1];
+    const accent = block.match(/--accent:\s*var\(--([a-z-]+)\)/)![1];
+    const fg = block.match(/--accent-fg:\s*(var\(--([a-z-]+)\)|#[0-9a-fA-F]{3,6})/)!;
+    return [token(accent), fg[2] ? token(fg[2]) : fg[1]] as const;
+  };
+
+  it('reads on the dark surface', () => {
+    const [bg, fg] = pair('ink');
+    expect(contrastRatio(fg, bg)).toBeGreaterThanOrEqual(4.5);
+  });
+
+  it('reads on the paper surface', () => {
+    const [bg, fg] = pair('paper');
+    expect(contrastRatio(fg, bg)).toBeGreaterThanOrEqual(4.5);
+  });
+});

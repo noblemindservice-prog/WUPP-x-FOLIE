@@ -36,33 +36,35 @@
 
 ## File Structure
 
-| الملف | مسؤوليته |
-|---|---|
-| `apps/web/styles/tokens.css` | الألوان والمسافات والحركة |
-| `apps/web/lib/fonts.ts` | عائلات الخطوط ومتغيّراتها |
-| `apps/web/lib/demo/shop.ts` | حقائق المحل: العنوان والتواصل والساعات |
-| `apps/web/lib/demo/services.ts` | الخدمات والباقات |
-| `apps/web/lib/demo/seed.ts` | الزبائن والسيارات والمواعيد والطلبات الابتدائية |
-| `apps/web/lib/demo/store.ts` | المخزن القابل للتعديل في المتصفح |
-| `apps/web/lib/demo/types.ts` | `Vehicle` و `Customer` و `Job` و `Inquiry` |
-| `apps/web/lib/settings.ts` | يقرأ من `demo/shop.ts` بنفس تواقيع الأصل |
-| `apps/web/lib/content.ts` | نصّ الموقع العام بالألمانية والإنجليزية |
-| `apps/web/components/site/*` | أقسام الموقع العام |
-| `apps/web/components/booking/*` | مسار الحجز |
-| `apps/web/components/admin/*` | شاشات اللوحة، مبنيّة من جديد |
-| `apps/web/public/media/*` | الصور والفيديو |
+| الملف                           | مسؤوليته                                        |
+| ------------------------------- | ----------------------------------------------- |
+| `apps/web/styles/tokens.css`    | الألوان والمسافات والحركة                       |
+| `apps/web/lib/fonts.ts`         | عائلات الخطوط ومتغيّراتها                        |
+| `apps/web/lib/demo/shop.ts`     | حقائق المحل: العنوان والتواصل والساعات          |
+| `apps/web/lib/demo/services.ts` | الخدمات والباقات                                |
+| `apps/web/lib/demo/seed.ts`     | الزبائن والسيارات والمواعيد والطلبات الابتدائية |
+| `apps/web/lib/demo/store.ts`    | المخزن القابل للتعديل في المتصفح                |
+| `apps/web/lib/demo/types.ts`    | `Vehicle` و `Customer` و `Job` و `Inquiry`      |
+| `apps/web/lib/settings.ts`      | يقرأ من `demo/shop.ts` بنفس تواقيع الأصل        |
+| `apps/web/lib/content.ts`       | نصّ الموقع العام بالألمانية والإنجليزية          |
+| `apps/web/components/site/*`    | أقسام الموقع العام                              |
+| `apps/web/components/booking/*` | مسار الحجز                                      |
+| `apps/web/components/admin/*`   | شاشات اللوحة، مبنيّة من جديد                     |
+| `apps/web/public/media/*`       | الصور والفيديو                                  |
 
 ---
 
 ### Task 1: هيكل التطبيق في ريبو الفوليه
 
 **Files:**
+
 - Create: `apps/web/package.json`, `apps/web/next.config.ts`, `apps/web/tsconfig.json`, `apps/web/vitest.config.ts`, `apps/web/playwright.config.ts`, `apps/web/eslint.config.mjs`, `apps/web/app/layout.tsx`, `apps/web/app/(site)/page.tsx`, `apps/web/app/globals.css`, `package.json`, `pnpm-workspace.yaml`
 - Move: `index.html`, `styles*.css`, `components/`, `wupp/`, `assets/` → `legacy-landing/`
 - Delete: `vercel.json`
 - Test: `apps/web/lib/guard.test.ts`
 
 **Interfaces:**
+
 - Produces: مساحة عمل pnpm فيها الحزمة `web`، وأوامر `pnpm build` و `pnpm test` و `pnpm lint` و `pnpm typecheck` من الجذر.
 
 - [ ] **Step 1: نقل الصفحة الساكنة وحذف إعداد Vercel**
@@ -91,10 +93,19 @@ import { describe, expect, it } from 'vitest';
 
 const grep = (pattern: string) => {
   try {
-    return execSync(`grep -rlE "${pattern}" app components lib --include="*.ts" --include="*.tsx"`, {
-      cwd: new URL('..', import.meta.url).pathname, encoding: 'utf8',
-    }).trim().split('\n').filter(Boolean);
-  } catch { return []; }
+    return execSync(
+      `grep -rlE "${pattern}" app components lib --include="*.ts" --include="*.tsx"`,
+      {
+        cwd: new URL('..', import.meta.url).pathname,
+        encoding: 'utf8',
+      },
+    )
+      .trim()
+      .split('\n')
+      .filter(Boolean);
+  } catch {
+    return [];
+  }
 };
 
 describe('the tree carries nothing from the barber', () => {
@@ -135,10 +146,12 @@ git add -A && git commit -m "feat(web): scaffold the Next.js app and retire the 
 ### Task 2: الألوان والخطوط
 
 **Files:**
+
 - Create: `apps/web/styles/tokens.css`, `apps/web/lib/fonts.ts`, `apps/web/lib/contrast.ts`
 - Test: `apps/web/lib/contrast.test.ts`
 
 **Interfaces:**
+
 - Produces: `contrastRatio(hexA: string, hexB: string): number`؛ ومتغيّرات CSS الموثّقة في Global Constraints؛ و `fontClassName: string` من `lib/fonts.ts`.
 
 - [ ] **Step 1: اكتب اختبار التباين الفاشل**
@@ -204,10 +217,12 @@ git add -A && git commit -m "feat(brand): lime on ink, a darkened lime on paper,
 ### Task 3: اللوغو والصور
 
 **Files:**
+
 - Create: `apps/web/public/media/wupp-logo.png`, `apps/web/public/icon.svg`, `apps/web/public/og.jpg`, `apps/web/scripts/assets.mjs`
 - Test: `apps/web/lib/assets.test.ts`
 
 **Interfaces:**
+
 - Produces: `/media/wupp-logo.png` شفافًا، ومسارات الصور التي يشير إليها `lib/content.ts` في المهمة 5.
 
 - [ ] **Step 1: اكتب اختبار سلامة الملفات الفاشل**
@@ -280,11 +295,13 @@ git add -A && git commit -m "feat(media): recover the truncated logo, crop the c
 ### Task 4: حقائق المحل والخدمات
 
 **Files:**
+
 - Create: `apps/web/lib/demo/shop.ts`, `apps/web/lib/demo/services.ts`
 - Create: `apps/web/lib/settings.ts` (منقول ومعدَّل من المصدر)
 - Test: `apps/web/lib/settings.test.ts`
 
 **Interfaces:**
+
 - Consumes: لا شيء.
 - Produces: `getSettings(): Promise<Settings>`، `getServices(locale?: Locale): Promise<Service[]>`، `formatHours(hours, closed?)`، `formatEuro(cents)` — بنفس تواقيع المصدر. و `SHOP: ShopInfo` و `SERVICES: Service[]` من `lib/demo/`.
 
@@ -315,10 +332,15 @@ describe('the services', () => {
   it('offers the four wrapping services and the three packages', async () => {
     const s = await getServices('de');
     expect(s.filter((x) => !x.isPackage).map((x) => x.slug)).toEqual([
-      'vollfolierung', 'farbwechsel', 'lackschutzfolie', 'scheibentoenung',
+      'vollfolierung',
+      'farbwechsel',
+      'lackschutzfolie',
+      'scheibentoenung',
     ]);
     expect(s.filter((x) => x.isPackage).map((x) => x.slug)).toEqual([
-      'teilfolierung', 'vollpaket', 'rundum-schutz',
+      'teilfolierung',
+      'vollpaket',
+      'rundum-schutz',
     ]);
   });
   it('prices nothing, because every job is quoted after an inspection', async () => {
@@ -331,7 +353,15 @@ describe('the services', () => {
 
 describe('formatHours', () => {
   it('labels a day with no ranges as closed', () => {
-    const hours = { mon: [], tue: [['09:00','18:00']], wed: [], thu: [], fri: [], sat: [], sun: [] } as never;
+    const hours = {
+      mon: [],
+      tue: [['09:00', '18:00']],
+      wed: [],
+      thu: [],
+      fri: [],
+      sat: [],
+      sun: [],
+    } as never;
     expect(formatHours(hours, 'geschlossen')[0][1]).toBe('geschlossen');
   });
 });
@@ -369,10 +399,12 @@ git add -A && git commit -m "feat(shop): the real Wuppertal address, seven wrapp
 ### Task 5: نصّ الموقع العام
 
 **Files:**
+
 - Create: `apps/web/lib/content.ts`, `apps/web/lib/i18n/` (منقول من المصدر)
 - Test: `apps/web/lib/content.test.ts`
 
 **Interfaces:**
+
 - Consumes: مسارات الصور من المهمة 3.
 - Produces: `contentFor(locale: Locale): Content`، `getContent(): Promise<Content>`، `useContent(): Content`، و `site` بحقول `name` و `wordmark` و `wordmarkSub` و `city`.
 
@@ -406,12 +438,18 @@ describe('the brand', () => {
   });
   it('navigates to the wrapping pages and to no perfume shop', () => {
     expect(contentFor('de').nav.map((n) => n.href)).toEqual([
-      '/leistungen', '/galerie', '/ueber', '/termin',
+      '/leistungen',
+      '/galerie',
+      '/ueber',
+      '/termin',
     ]);
   });
   it('names the four services in German', () => {
     expect(contentFor('de').services.blocks.map((b) => b.title)).toEqual([
-      'Vollfolierung', 'Farbwechsel', 'Lackschutzfolie', 'Scheibentönung',
+      'Vollfolierung',
+      'Farbwechsel',
+      'Lackschutzfolie',
+      'Scheibentönung',
     ]);
   });
   it('quotes every package rather than pricing it', () => {
@@ -434,8 +472,25 @@ describe('the brand', () => {
 ابنِ على واجهة `Content` من المصدر مع هذه التعديلات: احذف قسم `parfums` كله وحقل `marker.kanji` من كل قسم، وغيّر `packages.cards[].price` إلى `number | null`، وأضف قسمين جديدين:
 
 ```ts
-process: { eyebrow: string; headline: string; steps: { n: string; title: string; body: string }[] };
-faq: { eyebrow: string; headline: string; items: { q: string; a: string }[] };
+process: {
+  eyebrow: string;
+  headline: string;
+  steps: {
+    n: string;
+    title: string;
+    body: string;
+  }
+  [];
+}
+faq: {
+  eyebrow: string;
+  headline: string;
+  items: {
+    q: string;
+    a: string;
+  }
+  [];
+}
 ```
 
 النصّ الألماني كله يُنقل حرفيًا من `legacy-landing/wupp/` — الملفات `Features.jsx` و `Pricing.jsx` و `Process.jsx` و `FAQ.jsx` و `Hero.jsx` و `WhyWerk.jsx`. الإنجليزية تُترجم عنها. المؤشّر التقني يحلّ محلّ الكانجي: `01 / VOLL` و `02 / FARBE` و `03 / SCHUTZ` و `04 / GLAS`.
@@ -456,11 +511,13 @@ git add -A && git commit -m "feat(content): the studio's German copy in both lan
 ### Task 6: أقسام الموقع العام ومساراته
 
 **Files:**
+
 - Create: `apps/web/components/site/*`, `apps/web/components/ui/*`, `apps/web/components/motion/*`, `apps/web/lib/motion/*`, `apps/web/styles/{shell,hero,sections,pages,reveal}.css`
 - Create: `apps/web/app/(site)/{layout.tsx,page.tsx,leistungen/page.tsx,galerie/page.tsx,ueber/page.tsx}`, `apps/web/app/{not-found.tsx,robots.ts,sitemap.ts}`
 - Test: `apps/web/e2e/screens.spec.ts`
 
 **Interfaces:**
+
 - Consumes: `useContent()` و `getSettings()` من المهمتين 4 و 5.
 - Produces: المسارات العامة، ومكوّن `<Marker text label>` بلا كانجي.
 
@@ -533,11 +590,13 @@ git add -A && git commit -m "feat(site): the public pages, recoloured, with the 
 ### Task 7: قسما Ablauf و FAQ
 
 **Files:**
+
 - Create: `apps/web/components/site/Process.tsx`, `apps/web/components/site/FAQ.tsx`
 - Modify: `apps/web/styles/sections.css`
 - Test: `apps/web/e2e/sections.spec.ts`
 
 **Interfaces:**
+
 - Consumes: `useContent().process` و `.faq` من المهمة 5.
 - Produces: `<Process />` و `<FAQ />`.
 
@@ -588,10 +647,12 @@ git add -A && git commit -m "feat(site): the three-step Ablauf and the FAQ, with
 ### Task 8: المخزن التجريبي
 
 **Files:**
+
 - Create: `apps/web/lib/demo/types.ts`, `apps/web/lib/demo/seed.ts`, `apps/web/lib/demo/store.ts`
 - Test: `apps/web/lib/demo/store.test.ts`
 
 **Interfaces:**
+
 - Produces:
   - `Vehicle { id, customerId, make, model, year, plate, film, colour }`
   - `Customer { id, name, phone, email, since }`
@@ -628,7 +689,9 @@ describe('a browser that has never seen the site', () => {
 
 describe('a browser that refuses storage', () => {
   it('still loads and still saves without throwing', () => {
-    const boom = () => { throw new Error('QuotaExceededError'); };
+    const boom = () => {
+      throw new Error('QuotaExceededError');
+    };
     vi.stubGlobal('localStorage', { getItem: boom, setItem: boom, removeItem: boom, clear: boom });
     expect(() => loadStore()).not.toThrow();
     expect(() => saveStore(resetStore())).not.toThrow();
@@ -672,10 +735,12 @@ git add -A && git commit -m "feat(demo): a seeded, storage-safe store shared by 
 ### Task 9: مسار الحجز
 
 **Files:**
+
 - Create: `apps/web/components/booking/{BookingFlow,SlotPicker,VehicleStep,Success}.tsx`, `apps/web/lib/booking/{availability,tz}.ts`, `apps/web/app/(booking)/termin/page.tsx`
 - Test: `apps/web/lib/booking/availability.test.ts`, `apps/web/e2e/booking.spec.ts`
 
 **Interfaces:**
+
 - Consumes: `getSettings()` و `getServices()` من المهمة 4؛ `useStore()` من المهمة 8.
 - Produces: `getDaySlots(ymd: string, settings: Settings, services: Service[]): string[]`، و `<BookingFlow />` تُنهي بإضافة `Inquiry` إلى المخزن.
 
@@ -686,15 +751,20 @@ git add -A && git commit -m "feat(demo): a seeded, storage-safe store shared by 
 import { describe, expect, it } from 'vitest';
 import { getDaySlots } from '@/lib/booking/availability';
 
-const settings = (ranges: [string, string][]) => ({
-  hours: { mon: ranges, tue: [], wed: [], thu: [], fri: [], sat: [], sun: [] },
-  slotStep: 30, specialHours: {},
-}) as never;
+const settings = (ranges: [string, string][]) =>
+  ({
+    hours: { mon: ranges, tue: [], wed: [], thu: [], fri: [], sat: [], sun: [] },
+    slotStep: 30,
+    specialHours: {},
+  }) as never;
 
 describe('getDaySlots', () => {
   it('offers half-hour slots across an open day', () => {
     expect(getDaySlots('2026-12-07', settings([['09:00', '11:00']]), [])).toEqual([
-      '09:00', '09:30', '10:00', '10:30',
+      '09:00',
+      '09:30',
+      '10:00',
+      '10:30',
     ]);
   });
   it('offers nothing on a closed day', () => {
@@ -768,10 +838,12 @@ git add -A && git commit -m "feat(booking): an inspection request that collects 
 ### Task 10: هيكل اللوحة وبوابتها
 
 **Files:**
+
 - Create: `apps/web/app/(admin)/admin/layout.tsx`, `apps/web/components/admin/{AdminNav,Gate}.tsx`, `apps/web/components/app/*` (منقول), `apps/web/styles/{admin,app-shell}.css`
 - Test: `apps/web/e2e/admin-gate.spec.ts`
 
 **Interfaces:**
+
 - Consumes: `useStore()` من المهمة 8.
 - Produces: `<Gate />` تحرس كل ما تحتها؛ وتخطيط اللوحة بروابطها الست.
 
@@ -827,11 +899,13 @@ git add -A && git commit -m "feat(admin): the board's shell behind a code gate t
 ### Task 11: شاشات Heute و Kalender و Anfragen
 
 **Files:**
+
 - Create: `apps/web/components/admin/{HeuteScreen,KalenderScreen,AnfragenScreen}.tsx`
 - Create: `apps/web/app/(admin)/admin/{page.tsx,kalender/page.tsx,anfragen/page.tsx}`
 - Test: `apps/web/e2e/admin-screens.spec.ts`
 
 **Interfaces:**
+
 - Consumes: `useStore()` و الأنواع من المهمة 8.
 - Produces: الشاشات الثلاث.
 
@@ -841,9 +915,11 @@ git add -A && git commit -m "feat(admin): the board's shell behind a code gate t
 // apps/web/e2e/admin-screens.spec.ts
 import { expect, test } from '@playwright/test';
 
-test.beforeEach(async ({ page }) => { await page.goto('/admin?code=demo'); });
+test.beforeEach(async ({ page }) => {
+  await page.goto('/admin?code=demo');
+});
 
-test('Heute lists today\'s inspections and the cars in the shop', async ({ page }) => {
+test("Heute lists today's inspections and the cars in the shop", async ({ page }) => {
   await expect(page.locator('[data-inspection]').first()).toBeVisible();
   await expect(page.locator('[data-in-shop]').first()).toBeVisible();
 });
@@ -873,8 +949,18 @@ test('an inquiry moves to the next status and stays there', async ({ page }) => 
 });
 
 test('every board screen survives an empty store', async ({ page }) => {
-  await page.evaluate(() => localStorage.setItem('wf_demo_v1', JSON.stringify({
-    customers: [], vehicles: [], jobs: [], inquiries: [], empty: true })));
+  await page.evaluate(() =>
+    localStorage.setItem(
+      'wf_demo_v1',
+      JSON.stringify({
+        customers: [],
+        vehicles: [],
+        jobs: [],
+        inquiries: [],
+        empty: true,
+      }),
+    ),
+  );
   for (const name of ['Heute', 'Kalender', 'Anfragen', 'Fahrzeuge', 'Umsatz']) {
     await page.getByRole('link', { name }).click();
     await expect(page.locator('[data-empty]')).toBeVisible();
@@ -916,11 +1002,13 @@ git add -A && git commit -m "feat(admin): today, a calendar of multi-day bars, a
 ### Task 12: شاشات Fahrzeuge و Einstellungen و Umsatz
 
 **Files:**
+
 - Create: `apps/web/components/admin/{FahrzeugeScreen,FahrzeugDetail,EinstellungenScreen,UmsatzScreen}.tsx`
 - Create: `apps/web/app/(admin)/admin/{fahrzeuge/page.tsx,fahrzeuge/[id]/page.tsx,umsatz/page.tsx,einstellungen/page.tsx}`
 - Test: `apps/web/e2e/admin-fahrzeuge.spec.ts`
 
 **Interfaces:**
+
 - Consumes: `useStore()` من المهمة 8؛ `getSettings()` من المهمة 4.
 - Produces: الشاشات الأربع.
 
@@ -930,7 +1018,9 @@ git add -A && git commit -m "feat(admin): today, a calendar of multi-day bars, a
 // apps/web/e2e/admin-fahrzeuge.spec.ts
 import { expect, test } from '@playwright/test';
 
-test.beforeEach(async ({ page }) => { await page.goto('/admin?code=demo'); });
+test.beforeEach(async ({ page }) => {
+  await page.goto('/admin?code=demo');
+});
 
 test('a vehicle profile shows the car, not a loyalty card', async ({ page }) => {
   await page.getByRole('link', { name: 'Fahrzeuge' }).click();
@@ -988,11 +1078,13 @@ git add -A && git commit -m "feat(admin): vehicle profiles, editable shop settin
 ### Task 13: التنظيف و CI وتعليمات النشر
 
 **Files:**
+
 - Modify: `.github/workflows/ci.yml`, `README.md`
 - Delete: ما تبقّى من ملفات المصدر غير المستعملة
 - Test: الحزمة كلها
 
 **Interfaces:**
+
 - Consumes: كل ما سبق.
 
 - [ ] **Step 1: احذف ما لم يُنقل**

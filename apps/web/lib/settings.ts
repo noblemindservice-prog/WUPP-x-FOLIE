@@ -95,6 +95,17 @@ const SCHEMA_DAYS: Record<DayKey, string> = {
  * Collapses an hours map into human rows, e.g.
  * [["Mo–Fr", "10–19"], ["Sa", "9–18"], ["So", "geschlossen"]].
  */
+/**
+ * Whether the studio has published any opening hours at all.
+ *
+ * An empty week and a week of closures look identical in the data, but they are different
+ * claims: formatHours would render "Mo–So geschlossen" for a shop whose hours this build
+ * simply has not been told. The footer uses this to say so instead.
+ */
+export function hasPublishedHours(hours: HoursMap): boolean {
+  return DAY_ORDER.some((day) => (hours[day] ?? []).length > 0);
+}
+
 export function formatHours(hours: HoursMap, closed = 'geschlossen'): [string, string][] {
   const fmt = (ranges: [string, string][]) =>
     ranges.length === 0

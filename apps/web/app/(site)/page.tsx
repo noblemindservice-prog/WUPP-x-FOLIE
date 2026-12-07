@@ -1,3 +1,23 @@
-export default function HomePage() {
-  return <h1>WUPP × FOLIE</h1>;
+import { Hero } from '@/components/site/Hero';
+import { About } from '@/components/site/About';
+import { Services } from '@/components/site/Services';
+import { Packages } from '@/components/site/Packages';
+import { Gallery } from '@/components/site/Gallery';
+import { Highlights } from '@/components/site/Highlights';
+import { getSettings } from '@/lib/settings';
+import { reviewsFrom } from '@/lib/reviews';
+
+export default async function HomePage() {
+  // The star row renders only from figures the studio actually entered — never a placeholder.
+  const { shop } = await getSettings();
+  return (
+    <>
+      <Hero reviews={reviewsFrom(shop)} />
+      <About />
+      <Services />
+      <Packages />
+      <Gallery />
+      <Highlights />
+    </>
+  );
 }

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { formatHours, getServices, getSettings } from '@/lib/settings';
+import { formatHours, getServices, getSettings, hasPublishedHours } from '@/lib/settings';
 import type { HoursMap } from '@/lib/settings';
 
 describe('the shop', () => {
@@ -62,5 +62,25 @@ describe('formatHours', () => {
       sun: [],
     };
     expect(formatHours(hours, 'geschlossen')[0][1]).toBe('geschlossen');
+  });
+});
+
+/**
+ * "Mo–So geschlossen" is a claim about the business, and it is false: this build simply does
+ * not know the studio's hours. The footer needs to tell the two states apart.
+ */
+describe('hasPublishedHours', () => {
+  const empty: HoursMap = { mon: [], tue: [], wed: [], thu: [], fri: [], sat: [], sun: [] };
+
+  it('is false when not one day has been filled in', () => {
+    expect(hasPublishedHours(empty)).toBe(false);
+  });
+
+  it('is true as soon as a single day has a range', () => {
+    expect(hasPublishedHours({ ...empty, sat: [['10:00', '14:00']] })).toBe(true);
+  });
+
+  it('is false for a week of explicitly empty days, not just a missing key', () => {
+    expect(hasPublishedHours({ ...empty, mon: [] })).toBe(false);
   });
 });

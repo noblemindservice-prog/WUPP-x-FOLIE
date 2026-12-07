@@ -23,6 +23,8 @@ export const de = {
     skip: 'Zum Inhalt springen',
     open: 'Menü öffnen',
     close: 'Menü schließen',
+    home: 'Zur Startseite',
+    menu: 'Hauptmenü',
     language: 'Sprache',
   },
   cookie: {

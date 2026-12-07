@@ -18,6 +18,8 @@ export const en: Dict = {
     skip: 'Skip to content',
     open: 'Open menu',
     close: 'Close menu',
+    home: 'To the home page',
+    menu: 'Main menu',
     language: 'Language',
   },
   cookie: {

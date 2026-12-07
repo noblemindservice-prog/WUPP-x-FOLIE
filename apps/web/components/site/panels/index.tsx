@@ -85,22 +85,65 @@ export function WeavePanel({ className }: PanelProps) {
       aria-hidden="true"
     >
       <defs>
-        <pattern id="weave" width="28" height="28" patternUnits="userSpaceOnUse">
-          <rect width="28" height="28" fill="#161616" />
-          <rect width="13" height="13" fill="#232323" />
-          <rect x="14" y="14" width="13" height="13" fill="#232323" />
-          <rect x="14" width="13" height="13" fill="#1b1b1b" />
-          <rect y="14" width="13" height="13" fill="#1b1b1b" />
+        {/* 2×2 twill: each tile is a bundle of fibres, so the weave reads at a distance */}
+        <pattern id="weave" width="48" height="48" patternUnits="userSpaceOnUse">
+          <rect width="48" height="48" fill="#111111" />
+          <g fill="#2f2f2f">
+            <rect width="23" height="23" />
+            <rect x="25" y="25" width="23" height="23" />
+          </g>
+          <g stroke="#3f3f3f" strokeWidth="1.2" opacity="0.9">
+            {[3, 8, 13, 18].map((o) => (
+              <line key={`a${o}`} x1={o} y1="0" x2={o} y2="23" />
+            ))}
+            {[28, 33, 38, 43].map((o) => (
+              <line key={`b${o}`} x1={o} y1="25" x2={o} y2="48" />
+            ))}
+            {[28, 33, 38, 43].map((o) => (
+              <line key={`c${o}`} x1="0" y1={o} x2="23" y2={o} />
+            ))}
+            {[3, 8, 13, 18].map((o) => (
+              <line key={`d${o}`} x1="25" y1={o} x2="48" y2={o} />
+            ))}
+          </g>
         </pattern>
+        <linearGradient id="weave-sheen" x1="0" y1="1" x2="1" y2="0">
+          <stop offset="0" stopColor="#ffffff" stopOpacity="0" />
+          <stop offset="0.42" stopColor="#ffffff" stopOpacity="0.16" />
+          <stop offset="0.52" stopColor="#ffffff" stopOpacity="0.3" />
+          <stop offset="0.62" stopColor="#ffffff" stopOpacity="0.1" />
+          <stop offset="1" stopColor="#ffffff" stopOpacity="0" />
+        </linearGradient>
       </defs>
       <rect width="400" height="300" fill="url(#weave)" />
-      <rect width="400" height="300" fill="var(--lime)" opacity="0.07" />
+      <rect width="400" height="300" fill="url(#weave-sheen)" />
+      {/* the film's cut edge, lifted off the panel */}
+      <path
+        d="M0 236 C 118 214, 236 250, 400 196"
+        stroke="var(--lime)"
+        strokeWidth="3"
+        fill="none"
+      />
+      <path
+        d="M0 246 C 118 224, 236 260, 400 206"
+        stroke="#000000"
+        strokeWidth="10"
+        fill="none"
+        opacity="0.5"
+      />
     </svg>
   );
 }
 
 /** Tinted glass, stepping from clear to dark the way a film's VLT does. */
 export function TintPanel({ className }: PanelProps) {
+  const steps = [
+    { vlt: '70', o: 0.16 },
+    { vlt: '50', o: 0.38 },
+    { vlt: '35', o: 0.58 },
+    { vlt: '20', o: 0.76 },
+    { vlt: '05', o: 0.92 },
+  ];
   return (
     <svg
       className={className}
@@ -109,11 +152,39 @@ export function TintPanel({ className }: PanelProps) {
       preserveAspectRatio="xMidYMid slice"
       aria-hidden="true"
     >
-      <rect width="400" height="300" fill="#2a2d2b" />
-      {[0.08, 0.26, 0.48, 0.72, 0.9].map((o, i) => (
-        <rect key={i} x={i * 80} width="80" height="300" fill="#060606" opacity={o} />
+      <defs>
+        <linearGradient id="tint-sky" x1="0" y1="0" x2="0.3" y2="1">
+          <stop offset="0" stopColor="#9aa3a8" />
+          <stop offset="0.55" stopColor="#5d6468" />
+          <stop offset="1" stopColor="#2b2f31" />
+        </linearGradient>
+        <linearGradient id="tint-flare" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#ffffff" stopOpacity="0.46" />
+          <stop offset="0.3" stopColor="#ffffff" stopOpacity="0.06" />
+          <stop offset="1" stopColor="#ffffff" stopOpacity="0" />
+        </linearGradient>
+      </defs>
+      {/* the view through the glass, then the film laid over it one grade at a time */}
+      <rect width="400" height="300" fill="url(#tint-sky)" />
+      {steps.map((s, i) => (
+        <rect key={s.vlt} x={i * 80} width="80" height="300" fill="#05070a" opacity={s.o} />
       ))}
-      <rect x="0" y="148" width="400" height="2" fill="var(--lime)" opacity="0.55" />
+      <rect width="400" height="300" fill="url(#tint-flare)" />
+      {steps.map((s, i) => (
+        <g key={`m${s.vlt}`}>
+          <rect x={i * 80 + 0.5} y="212" width="79" height="1" fill="var(--lime)" opacity="0.8" />
+          <text
+            x={i * 80 + 10}
+            y="236"
+            fill="var(--lime)"
+            fontSize="13"
+            fontFamily="ui-monospace, monospace"
+            letterSpacing="1"
+          >
+            {s.vlt}
+          </text>
+        </g>
+      ))}
     </svg>
   );
 }
