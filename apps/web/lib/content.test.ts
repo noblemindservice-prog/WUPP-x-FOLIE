@@ -60,3 +60,21 @@ describe('the brand', () => {
     }
   });
 });
+
+describe('the gallery', () => {
+  // The three pictures came from the studio's own landing page. Which car, in which year, under
+  // which film is not documented anywhere — so the cards must not say. A caption invented to look
+  // like a portfolio entry is a claim about work nobody can check.
+  const invented = /\b(19|20)\d{2}\b|Satin Dark Grey|Matte Charcoal|PPF klar|Kombi/i;
+
+  for (const locale of ['de', 'en'] as const) {
+    it(`claims no year and no film for its pictures (${locale})`, () => {
+      const gallery = contentFor(locale).gallery;
+      expect(Object.keys(gallery)).not.toContain('yearLabel');
+      expect(Object.keys(gallery)).not.toContain('filmLabel');
+      for (const card of gallery.cards) {
+        expect(JSON.stringify(card)).not.toMatch(invented);
+      }
+    });
+  }
+});

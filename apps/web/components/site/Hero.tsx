@@ -145,7 +145,7 @@ export function Hero({ reviews }: { reviews: { rating: number; count: number } |
             </span>
             <span className="sr-only"> {site.wordmarkSub}</span>
           </h1>
-          <p className="hero-script font-script" data-intro-reveal>
+          <p className="hero-script" data-intro-reveal>
             {site.tagline}
           </p>
         </div>

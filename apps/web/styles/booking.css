@@ -336,6 +336,13 @@
   gap: 20px;
   margin-top: 36px;
 }
+.book-done-note {
+  margin-top: 28px;
+  max-width: 52ch;
+  border-left: 1px solid var(--hair);
+  padding-left: 16px;
+  color: var(--text-2);
+}
 .book-done-home {
   font-size: 12px;
   letter-spacing: 0.04em;

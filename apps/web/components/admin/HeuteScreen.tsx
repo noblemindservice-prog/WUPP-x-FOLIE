@@ -73,13 +73,24 @@ export function HeuteScreen() {
                   <p className="bd-card-sub">
                     {q.name} · {q.vehicle.make} {q.vehicle.model}
                   </p>
-                  <p className="ap-xs">{q.vehicle.plate}</p>
+                  {q.vehicle.plate ? <p className="ap-xs">{q.vehicle.plate}</p> : null}
                   <p className="bd-wish-full">{q.wish}</p>
-                  <p className="ap-xs">
-                    <a className="bd-link" href={`tel:${q.phone.replace(/\s+/g, '')}`}>
-                      {q.phone}
-                    </a>
-                  </p>
+                  {/* The public form marks the phone optional, so an enquiry without one is an
+                      ordinary state — and `tel:` with nothing after it is a link that dials
+                      nothing. The e-mail address is what every enquiry carries. */}
+                  {q.phone ? (
+                    <p className="ap-xs">
+                      <a className="bd-link" href={`tel:${q.phone.replace(/\s+/g, '')}`}>
+                        {q.phone}
+                      </a>
+                    </p>
+                  ) : (
+                    <p className="ap-xs">
+                      <a className="bd-link" href={`mailto:${q.email}`}>
+                        {q.email}
+                      </a>
+                    </p>
+                  )}
                 </li>
               ))}
             </ul>

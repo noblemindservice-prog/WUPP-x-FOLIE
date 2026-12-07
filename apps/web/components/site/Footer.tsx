@@ -121,7 +121,7 @@ export function Footer({ settings, content }: { settings: Settings; content: Con
 
       <div className="site-footer-bottom hairline-t">
         <p className="label footer-legal">{footer.copyright}</p>
-        <p className="font-script text-lime footer-script" aria-hidden="true">
+        <p className="text-lime footer-script" aria-hidden="true">
           {site.tagline}
         </p>
       </div>

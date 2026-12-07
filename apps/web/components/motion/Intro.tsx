@@ -74,7 +74,7 @@ export function Intro() {
         <span className="intro-hint-dot" />
       </div>
 
-      <p className="intro-tagline font-script">
+      <p className="intro-tagline">
         {CHARS.map((ch, i) => (
           <span key={i} className="intro-char" style={{ '--i': i } as CSSProperties}>
             {ch === ' ' ? ' ' : ch}

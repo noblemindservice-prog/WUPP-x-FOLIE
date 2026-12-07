@@ -52,6 +52,9 @@ export function EinstellungenScreen() {
   const [shop, setShop] = useState<ShopInfo | null>(null);
   const [days, setDays] = useState<DayForm | null>(null);
   const [saved, setSaved] = useState(false);
+  /* The reset throws away every enquiry, job and vehicle the demo has collected, and it sits
+     one button away from "Speichern". So it is armed first and carried out second. */
+  const [armed, setArmed] = useState(false);
 
   /* The stored values arrive after mount, because the first render is the seed on both sides of
      hydration. The form takes its starting values from them once, and is the owner's after that. */
@@ -73,6 +76,7 @@ export function EinstellungenScreen() {
       onChange={(e) => {
         setShop({ ...shop, [key]: e.target.value });
         setSaved(false);
+        setArmed(false);
       }}
     />
   );
@@ -80,6 +84,7 @@ export function EinstellungenScreen() {
   const save = () => {
     update((s) => ({ ...s, shop, hours: toHours(days) }));
     setSaved(true);
+    setArmed(false);
   };
 
   const reset = () => {
@@ -87,13 +92,16 @@ export function EinstellungenScreen() {
     setShop(fresh.shop);
     setDays(toDayForm(fresh.hours));
     setSaved(false);
+    setArmed(false);
   };
 
   return (
     <>
       <PageBar title="Einstellungen" />
       <p className="bd-lede">
-        Was hier steht, zeigt die Website: im Kopf, im Fuß und auf der Terminseite.
+        Was hier steht, gilt sofort auf der Terminseite: die Zeiten hier sind die Zeiten, die ein
+        Besucher dort wünschen kann. Kopf und Fuß der Website stehen in dieser Demo noch im Code —
+        in Phase zwei lesen sie dieselben Felder.
       </p>
 
       <div className="bd-cols">
@@ -138,6 +146,7 @@ export function EinstellungenScreen() {
                   onChange={(e) => {
                     setDays({ ...days, [key]: { ...days[key], from: e.target.value } });
                     setSaved(false);
+                    setArmed(false);
                   }}
                 />
                 <Input
@@ -148,6 +157,7 @@ export function EinstellungenScreen() {
                   onChange={(e) => {
                     setDays({ ...days, [key]: { ...days[key], to: e.target.value } });
                     setSaved(false);
+                    setArmed(false);
                   }}
                 />
               </div>
@@ -160,9 +170,23 @@ export function EinstellungenScreen() {
         <button type="button" className="bd-btn is-primary" onClick={save}>
           Speichern
         </button>
-        <button type="button" className="bd-btn" onClick={reset}>
-          Demo zurücksetzen
-        </button>
+        {armed ? (
+          <>
+            <button type="button" className="bd-btn is-warn" onClick={reset}>
+              Wirklich zurücksetzen
+            </button>
+            <button type="button" className="bd-btn" onClick={() => setArmed(false)}>
+              Abbrechen
+            </button>
+            <span className="ap-xs" role="status">
+              Das löscht alle Anfragen, Aufträge und Fahrzeuge der Demo.
+            </span>
+          </>
+        ) : (
+          <button type="button" className="bd-btn" onClick={() => setArmed(true)}>
+            Demo zurücksetzen
+          </button>
+        )}
         {saved ? (
           <span className="bd-saved" role="status">
             Gespeichert

@@ -49,6 +49,7 @@ export function AnfragenScreen() {
                 <th scope="col">Name</th>
                 <th scope="col">Fahrzeug</th>
                 <th scope="col">Kennzeichen</th>
+                <th scope="col">Wunschtermin</th>
                 <th scope="col">Wunsch</th>
                 <th scope="col">Status</th>
               </tr>
@@ -68,6 +69,12 @@ export function AnfragenScreen() {
                       <span className="bd-cell-sub">{q.vehicle.year}</span>
                     </td>
                     <td className="bd-nowrap">{q.vehicle.plate}</td>
+                    {/* The form promises "wir bestätigen ihn": the studio can only do that if the
+                        wished time is on the board. A visitor who asked for a call back instead
+                        said so here. */}
+                    <td className="bd-nowrap" data-wish-slot>
+                      {q.slot ? stampShort(q.slot) : 'Rückruf erbeten'}
+                    </td>
                     <td className="bd-wish" title={q.wish}>
                       {q.wish}
                     </td>

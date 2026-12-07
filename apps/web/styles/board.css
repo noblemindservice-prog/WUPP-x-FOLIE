@@ -275,28 +275,31 @@
    is cut with an ellipsis instead of pushing the status out past the card's edge. */
 .bd-table {
   width: 100%;
-  min-width: 720px;
+  min-width: 820px;
   table-layout: fixed;
   border-collapse: collapse;
   font-size: 14px;
 }
 .bd-table th:nth-child(1) {
-  width: 12%;
+  width: 11%;
 }
 .bd-table th:nth-child(2) {
-  width: 20%;
+  width: 18%;
 }
 .bd-table th:nth-child(3) {
-  width: 17%;
+  width: 15%;
 }
 .bd-table th:nth-child(4) {
-  width: 12%;
+  width: 10%;
 }
 .bd-table th:nth-child(5) {
-  width: 21%;
+  width: 12%;
 }
 .bd-table th:nth-child(6) {
   width: 18%;
+}
+.bd-table th:nth-child(7) {
+  width: 16%;
 }
 .bd-table td {
   overflow: hidden;
@@ -340,6 +343,9 @@
 }
 .bd-nowrap {
   white-space: nowrap;
+  /* With a fixed table, a long model name used to run straight into the plate beside it. */
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 .bd-wish {
   overflow: hidden;
@@ -455,6 +461,9 @@
   margin-top: 16px;
   flex-wrap: wrap;
 }
+.bd-actions .bd-btn {
+  margin-top: 0;
+}
 .bd-btn.is-primary {
   margin-top: 0;
   background: var(--ap-primary-bg);
@@ -463,6 +472,16 @@
 }
 .bd-btn.is-primary:hover {
   background: #1d1d1d;
+}
+/* The armed reset: it reads as the one button on this screen that destroys something. */
+.bd-btn.is-warn {
+  margin-top: 0;
+  border-color: var(--ap-warn);
+  color: var(--ap-warn-text);
+  font-weight: 600;
+}
+.bd-btn.is-warn:hover {
+  background: color-mix(in srgb, var(--ap-warn) 12%, transparent);
 }
 .bd-saved {
   font-size: 13px;

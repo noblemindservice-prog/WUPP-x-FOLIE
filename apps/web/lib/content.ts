@@ -91,9 +91,8 @@ export interface Content {
     copy: string;
     marquee: string;
     hoverLabel: string;
-    filmLabel: string;
-    yearLabel: string;
-    cards: { n: string; year: string; film: string; title: string; tags: string[]; art: Art }[];
+    /** no year and no film: which car, when, under which film is nowhere documented */
+    cards: { n: string; title: string; tags: string[]; art: Art }[];
   };
   faq: {
     eyebrow: string;
@@ -160,6 +159,10 @@ export interface Content {
       mailSubject: string;
       /** only rendered once lib/demo/shop.ts carries a WhatsApp number */
       whatsapp: string;
+      /** only rendered once lib/demo/shop.ts carries an Instagram handle */
+      instagram: string;
+      /** shown when the studio has published no channel at all, so nothing can be sent */
+      noChannel: string;
       home: string;
     };
   };
@@ -235,7 +238,7 @@ const de: Content = {
           'Versiegelung der Nähte',
           '5 Jahre Garantie',
         ],
-        art: { kind: 'photo', src: media.wrapRs5, alt: 'Vollfoliertes Fahrzeug in Mattgrau' },
+        art: { kind: 'photo', src: media.wrapRs5, alt: 'Vollfoliertes Fahrzeug im Studio' },
       },
       {
         n: '02',
@@ -349,32 +352,24 @@ const de: Content = {
   },
   gallery: {
     marker: { text: 'Galerie', label: 'WERK' },
-    copy: 'Ausgewählte Arbeiten aus dem Studio.',
+    copy: 'Folierung, Farbwechsel und Lackschutz — Bilder aus dem Studio. Fotos einzelner Aufträge folgen.',
     marquee: 'WUPP × FOLIE',
     hoverLabel: 'Ansehen',
-    filmLabel: 'Folie',
-    yearLabel: 'Jahr',
     cards: [
       {
         n: '01',
-        year: '2026',
-        film: 'Satin Dark Grey',
-        title: 'Sportlimousine, komplett',
+        title: 'Satin über die ganze Karosserie',
         tags: ['Vollfolierung', 'Satin'],
-        art: { kind: 'photo', src: media.wrapRs5, alt: 'Fahrzeug in Satin Dunkelgrau' },
+        art: { kind: 'photo', src: media.wrapRs5, alt: 'Foliertes Fahrzeug in Dunkelgrau' },
       },
       {
         n: '02',
-        year: '2026',
-        film: 'Matte Charcoal',
-        title: 'Kombi im Studiolicht',
+        title: 'Farbwechsel im Studiolicht',
         tags: ['Farbwechsel', 'Matt'],
         art: { kind: 'photo', src: media.heroPhoto, alt: 'Foliertes Fahrzeug im Studio' },
       },
       {
         n: '03',
-        year: '2026',
-        film: 'PPF klar',
         title: 'Lackschutz an der Kante',
         tags: ['Lackschutz', 'Detail'],
         art: { kind: 'photo', src: media.wrapDetail, alt: 'Folie wird von Hand verlegt' },
@@ -441,7 +436,7 @@ const de: Content = {
       heading: 'Wann passt es Ihnen?',
       hint: 'Freie Zeiten für eine halbe Stunde Besichtigung.',
       wishHint:
-        'Unsere Öffnungszeiten stehen hier noch nicht. Nennen Sie uns Ihren Wunschtermin — wir bestätigen ihn kurz darauf.',
+        'Unsere Öffnungszeiten stehen hier noch nicht. Nennen Sie uns Ihren Wunschtermin — wir bestätigen ihn, sobald Ihre Anfrage bei uns ist.',
       noneToday: 'An diesem Tag ist nichts frei.',
       callbackLabel: 'Lieber zurückrufen lassen',
       prev: 'Frühere Tage',
@@ -474,12 +469,15 @@ const de: Content = {
       price: 'Preis auf Anfrage',
     },
     success: {
-      heading: 'Anfrage ist da',
-      body: 'Wir melden uns und bestätigen den Termin. Bringen Sie das Fahrzeug bitte sauber mit — auf trockener, staubfreier Oberfläche sehen wir mehr.',
+      heading: 'Fast geschafft — einmal absenden',
+      body: 'Ihre Anfrage ist fertig zusammengestellt. Schicken Sie sie uns mit einem Tippen; wir melden uns dann und bestätigen den Termin. Bringen Sie das Fahrzeug bitte sauber mit — auf trockener, staubfreier Oberfläche sehen wir mehr.',
       reference: 'Ihre Referenz',
-      mail: 'Anfrage per E-Mail nachsenden',
+      mail: 'Per E-Mail senden',
       mailSubject: 'Besichtigung',
-      whatsapp: 'Per WhatsApp schreiben',
+      whatsapp: 'Per WhatsApp senden',
+      instagram: 'Per Instagram schreiben',
+      noChannel:
+        'Für den Versand fehlen uns hier noch E-Mail, WhatsApp und Instagram. Notieren Sie bitte Ihre Referenz und sprechen Sie uns im Studio darauf an.',
       home: 'Zurück zur Startseite',
     },
   },
@@ -545,7 +543,7 @@ const en: Content = {
         description:
           'Your car made new from end to end — matte, gloss or satin, laid to the millimetre.',
         features: ['Handles, mirrors and edges included', 'Seams sealed', '5-year guarantee'],
-        art: { kind: 'photo', src: media.wrapRs5, alt: 'A car wrapped in satin dark grey' },
+        art: { kind: 'photo', src: media.wrapRs5, alt: 'A fully wrapped car in the studio' },
       },
       {
         n: '02',
@@ -644,32 +642,24 @@ const en: Content = {
   },
   gallery: {
     marker: { text: 'Gallery', label: 'WORK' },
-    copy: 'Selected work from the studio.',
+    copy: 'Wrapping, colour changes and paint protection — pictures from the studio. Photographs of individual jobs follow.',
     marquee: 'WUPP × FOLIE',
     hoverLabel: 'View',
-    filmLabel: 'Film',
-    yearLabel: 'Year',
     cards: [
       {
         n: '01',
-        year: '2026',
-        film: 'Satin Dark Grey',
-        title: 'Sports saloon, complete',
+        title: 'Satin across the whole body',
         tags: ['Full wrap', 'Satin'],
-        art: { kind: 'photo', src: media.wrapRs5, alt: 'A car in satin dark grey' },
+        art: { kind: 'photo', src: media.wrapRs5, alt: 'A wrapped car in dark grey' },
       },
       {
         n: '02',
-        year: '2026',
-        film: 'Matte Charcoal',
-        title: 'Estate under studio light',
+        title: 'A colour change under studio light',
         tags: ['Colour change', 'Matte'],
         art: { kind: 'photo', src: media.heroPhoto, alt: 'A wrapped car in the studio' },
       },
       {
         n: '03',
-        year: '2026',
-        film: 'PPF clear',
         title: 'Paint protection on an edge',
         tags: ['Protection', 'Detail'],
         art: { kind: 'photo', src: media.wrapDetail, alt: 'Film being laid by hand' },
@@ -736,7 +726,7 @@ const en: Content = {
       heading: 'When suits you?',
       hint: 'Free times for a half-hour look at the car.',
       wishHint:
-        'Our opening hours are not published here yet. Tell us when you would like to come and we will confirm it shortly.',
+        'Our opening hours are not published here yet. Tell us when you would like to come and we will confirm it as soon as your request reaches us.',
       noneToday: 'Nothing free on this day.',
       callbackLabel: 'Rather be called back',
       prev: 'Earlier days',
@@ -769,12 +759,15 @@ const en: Content = {
       price: 'Price on request',
     },
     success: {
-      heading: 'Request received',
-      body: 'We will be in touch and confirm the time. Please bring the car clean — a dry, dust-free surface shows us more.',
+      heading: 'Almost there — send it',
+      body: 'Your request is ready. Send it to us with one tap; we will then be in touch and confirm the time. Please bring the car clean — a dry, dust-free surface shows us more.',
       reference: 'Your reference',
-      mail: 'Send the request by e-mail as well',
+      mail: 'Send by e-mail',
       mailSubject: 'Inspection',
-      whatsapp: 'Write on WhatsApp',
+      whatsapp: 'Send on WhatsApp',
+      instagram: 'Write on Instagram',
+      noChannel:
+        'We have published no e-mail, WhatsApp or Instagram here yet. Please note your reference and mention it at the studio.',
       home: 'Back to the home page',
     },
   },

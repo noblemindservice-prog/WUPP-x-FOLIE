@@ -9,15 +9,20 @@ export interface SuccessProps {
   mailHref: string | null;
   /** a prefilled WhatsApp message, or null while the studio has published no number */
   whatsappHref: string | null;
+  /** the studio's Instagram inbox, or null while no handle is published */
+  instagramHref: string | null;
 }
 
 /**
  * What a visitor sees after sending. The reference is theirs to quote on the phone.
  *
- * No WhatsApp button and no mail button appear unless lib/demo/shop.ts actually carries the
- * number or the address: a dead contact button is worse than none.
+ * Phase one posts nothing to a server: the enquiry is written into the browser's own store and
+ * reaches the studio only through one of these buttons. So each channel the studio has published
+ * is offered here and marked `data-channel`, and a screen that can offer none says that plainly
+ * instead of promising a reply. No button appears unless lib/demo/shop.ts actually carries the
+ * address, the number or the handle: a dead contact button is worse than none.
  */
-export function Success({ reference, mailHref, whatsappHref }: SuccessProps) {
+export function Success({ reference, mailHref, whatsappHref, instagramHref }: SuccessProps) {
   const { booking } = useContent();
   const t = booking.success;
 
@@ -33,7 +38,7 @@ export function Success({ reference, mailHref, whatsappHref }: SuccessProps) {
       </p>
       <div className="book-done-actions">
         {mailHref ? (
-          <a className="btn btn-pill" href={mailHref}>
+          <a className="btn btn-pill" data-channel="mail" href={mailHref}>
             <span className="btn-label">
               <span>{t.mail}</span>
               <span aria-hidden="true">{t.mail}</span>
@@ -41,10 +46,30 @@ export function Success({ reference, mailHref, whatsappHref }: SuccessProps) {
           </a>
         ) : null}
         {whatsappHref ? (
-          <a className="btn btn-pill" href={whatsappHref} target="_blank" rel="noreferrer">
+          <a
+            className="btn btn-pill"
+            data-channel="whatsapp"
+            href={whatsappHref}
+            target="_blank"
+            rel="noreferrer"
+          >
             <span className="btn-label">
               <span>{t.whatsapp}</span>
               <span aria-hidden="true">{t.whatsapp}</span>
+            </span>
+          </a>
+        ) : null}
+        {instagramHref ? (
+          <a
+            className="btn btn-pill"
+            data-channel="instagram"
+            href={instagramHref}
+            target="_blank"
+            rel="noreferrer"
+          >
+            <span className="btn-label">
+              <span>{t.instagram}</span>
+              <span aria-hidden="true">{t.instagram}</span>
             </span>
           </a>
         ) : null}
@@ -52,6 +77,11 @@ export function Success({ reference, mailHref, whatsappHref }: SuccessProps) {
           {t.home}
         </TransitionLink>
       </div>
+      {mailHref || whatsappHref || instagramHref ? null : (
+        <p className="book-done-note body-2" data-no-channel>
+          {t.noChannel}
+        </p>
+      )}
     </div>
   );
 }

@@ -71,7 +71,11 @@ export function SlotPicker({ settings, services, value, onChange }: SlotPickerPr
     [today, offset, effective, services, locale],
   );
 
-  const date = picked ?? days.find((d) => d.slots.length > 0)?.ymd ?? days[0].ymd;
+  // `picked` counts only while the strip still shows it. Paging a week forward used to leave
+  // `date` outside `days`, so every later week read "nothing free today" — the studio looked
+  // fully booked for a month.
+  const stillShown = days.some((d) => d.ymd === picked && d.slots.length > 0) ? picked : null;
+  const date = stillShown ?? days.find((d) => d.slots.length > 0)?.ymd ?? days[0].ymd;
   const slots = days.find((d) => d.ymd === date)?.slots ?? [];
 
   return (

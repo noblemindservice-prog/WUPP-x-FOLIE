@@ -12,8 +12,6 @@ const nextConfig: NextConfig = {
   },
   experimental: {
     optimizePackageImports: ['gsap'],
-    // admin photo uploads (camera shots) go through a server action
-    serverActions: { bodySizeLimit: '10mb' },
     // inline the (small) stylesheet so first paint does not wait on a render-blocking CSS request
     inlineCss: true,
   },

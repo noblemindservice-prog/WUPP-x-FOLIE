@@ -19,7 +19,7 @@ export default async function NotFound() {
           →
         </span>
       </Link>
-      <p className="font-script text-lime notfound-script" aria-hidden="true">
+      <p className="text-lime notfound-script" aria-hidden="true">
         {site.tagline}
       </p>
     </main>

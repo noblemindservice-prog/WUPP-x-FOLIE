@@ -139,12 +139,8 @@ function GalleryCard({ card, index }: { card: Card; index: number }) {
         <GridLines />
         <div className="gcard-info grid-12 label">
           <span className="gcard-i">{card.n}</span>
-          <span className="gcard-y">
-            <span className="body-2">{gallery.yearLabel}</span> {card.year}
-          </span>
-          <span className="gcard-s">
-            <span className="body-2">{gallery.filmLabel}</span> {card.film}
-          </span>
+          <span className="gcard-y">{card.tags[0]}</span>
+          <span className="gcard-s">{card.tags[1]}</span>
         </div>
 
         <div className="grid-12">

@@ -51,3 +51,47 @@ test('every board screen survives an empty store', async ({ page }) => {
     await expect(page.locator('[data-empty]')).toBeVisible();
   }
 });
+
+test("an enquiry's wished appointment is on the board", async ({ page }) => {
+  await page.getByRole('link', { name: 'Anfragen' }).click();
+  // The booking page asks for a wished time and promises the studio will confirm it. The studio
+  // cannot confirm what the board does not show.
+  const slot = page.locator('[data-inquiry]').first().locator('[data-wish-slot]');
+  await expect(slot).toBeVisible();
+  await expect(slot).not.toBeEmpty();
+});
+
+test('an inspection without a phone number shows no dead link', async ({ page }) => {
+  // The public form marks the phone optional, so an enquiry with none is an ordinary state.
+  await page.evaluate(() => {
+    const today = new Date();
+    const ymd = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(
+      today.getDate(),
+    ).padStart(2, '0')}`;
+    localStorage.setItem(
+      'wf_demo_v1',
+      JSON.stringify({
+        customers: [],
+        vehicles: [],
+        jobs: [],
+        inquiries: [
+          {
+            id: 'q-nophone',
+            name: 'Ohne Telefon',
+            email: 'ohne@example.de',
+            phone: '',
+            vehicle: { make: 'VW', model: 'Polo', year: '2015', plate: '' },
+            wish: 'Dach schwarz folieren.',
+            slot: `${ymd}T11:00`,
+            status: 'neu',
+            createdAt: `${ymd}T08:00`,
+          },
+        ],
+      }),
+    );
+  });
+  await page.getByRole('link', { name: 'Kalender' }).click();
+  await page.getByRole('link', { name: 'Heute' }).click();
+  await expect(page.locator('[data-inspection]').first()).toBeVisible();
+  await expect(page.locator('a[href="tel:"]')).toHaveCount(0);
+});

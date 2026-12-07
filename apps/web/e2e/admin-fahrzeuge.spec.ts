@@ -30,3 +30,17 @@ test('Umsatz shows figures and claims no payment provider', async ({ page }) => 
   await expect(page.locator('[data-kpi]').first()).toBeVisible();
   await expect(page.locator('body')).not.toContainText('Stripe');
 });
+
+test('resetting the demo asks before it throws the work away', async ({ page }) => {
+  await page.getByRole('link', { name: 'Einstellungen' }).click();
+  await page.getByLabel('Telefon').fill('0202 777777');
+  await page.getByRole('button', { name: /Speichern/ }).click();
+
+  // One click beside "Speichern" must not be able to wipe every enquiry the demo has taken.
+  await page.getByRole('button', { name: 'Demo zurücksetzen' }).click();
+  await expect(page.getByLabel('Telefon')).toHaveValue('0202 777777');
+  await expect(page.getByRole('button', { name: /Wirklich zurücksetzen/ })).toBeVisible();
+
+  await page.getByRole('button', { name: /Wirklich zurücksetzen/ }).click();
+  await expect(page.getByLabel('Telefon')).toHaveValue('');
+});

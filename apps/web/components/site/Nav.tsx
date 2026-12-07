@@ -147,7 +147,7 @@ export function Nav() {
                 @{site.instagram}
               </a>
             </p>
-            <p className="menu-meta font-script text-lime" style={{ fontSize: 28 }}>
+            <p className="menu-meta text-lime" style={{ fontSize: 28 }}>
               {site.tagline}
             </p>
           </div>

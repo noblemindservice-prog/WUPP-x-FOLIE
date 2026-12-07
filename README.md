@@ -48,6 +48,20 @@ Import the repository and set exactly this:
 Nothing else needs to be configured. `legacy-landing/` is outside the root directory, so Vercel
 never looks at it.
 
+## Two things to decide before this goes public
+
+Phase one is a demo, and two of its gaps are deliberate rather than unfinished:
+
+- **An enquiry is not delivered anywhere.** There is no server and no mailbox: the booking form
+  writes the enquiry into the visitor's own browser and then hands them a button — e-mail,
+  WhatsApp or Instagram — to send it themselves. Whatever they do not send, the studio never
+  sees. A form that quietly swallows requests costs the studio work, so either phase two's
+  backend lands first, or the studio watches the inbox the buttons point at.
+- **There is no Impressum and no Datenschutzerklärung.** A German commercial site needs both, and
+  neither can be written without the studio's legal details (the operator's full name, the
+  address, the VAT or tax number, who is responsible for the content). They are not in this
+  repository, so the pages do not exist yet. Add them before the domain goes live.
+
 ## The studio's own details
 
 The address is confirmed. The phone number, the WhatsApp line, the mail address and the opening
@@ -60,7 +74,9 @@ Two places fill them:
   reads from it: the header, the footer, the booking page, the structured data.
 - `/admin` → **Einstellungen** — the same fields as a form, which writes into the browser's demo
   store. This is for showing the board to the studio: what the owner types there appears at once,
-  and disappears when the demo is reset.
+  and disappears when the demo is reset. In phase one those values reach the booking page, which
+  reads the store; the header and the footer are rendered on the server and still come from
+  `shop.ts`.
 
 ## The board
 

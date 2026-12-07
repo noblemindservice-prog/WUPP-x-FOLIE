@@ -23,8 +23,17 @@ import { Success } from './Success';
 export function BookingFlow({ services, settings }: { services: Service[]; settings: Settings }) {
   const { booking } = useContent();
   const locale = useLocale();
-  const [, update] = useStore();
+  const [store, update] = useStore();
   const baseId = useId();
+
+  // Einstellungen writes the studio's facts and hours into the same store the board reads. The
+  // booking page is the one public screen whose behaviour depends on them, so it reads them from
+  // there rather than from the build-time defaults — otherwise saving hours on the board changed
+  // nothing a visitor could see.
+  const live: Settings = useMemo(
+    () => ({ ...settings, shop: store.shop, hours: store.hours }),
+    [settings, store.shop, store.hours],
+  );
 
   const [serviceId, setServiceId] = useState<string | null>(null);
   const [slot, setSlot] = useState<string | null>(null);
@@ -80,7 +89,7 @@ export function BookingFlow({ services, settings }: { services: Service[]; setti
     ].filter(Boolean) as string[];
     const subject = `${booking.success.mailSubject} — ${done.reference}`;
     const body = lines.join('\n');
-    const { email, whatsapp } = settings.shop;
+    const { email, whatsapp, instagram } = live.shop;
 
     return (
       <Success
@@ -95,6 +104,7 @@ export function BookingFlow({ services, settings }: { services: Service[]; setti
             ? `https://wa.me/${whatsapp.replace(/[^\d]/g, '')}?text=${encodeURIComponent(body)}`
             : null
         }
+        instagramHref={instagram ? `https://www.instagram.com/${instagram}/` : null}
       />
     );
   }
@@ -167,7 +177,7 @@ export function BookingFlow({ services, settings }: { services: Service[]; setti
       {service ? (
         <section className="book-when">
           <SlotPicker
-            settings={settings}
+            settings={live}
             services={chosen}
             value={slot}
             onChange={(next) => {
