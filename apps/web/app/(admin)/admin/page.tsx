@@ -1,11 +1,5 @@
-import { PageBar } from '@/components/app';
+import { HeuteScreen } from '@/components/admin/HeuteScreen';
 
-/** Placeholder — the Heute screen is built in a later task. */
 export default function HeutePage() {
-  return (
-    <>
-      <PageBar title="Heute" />
-      <p className="adm-muted">Diese Ansicht entsteht als Nächstes.</p>
-    </>
-  );
+  return <HeuteScreen />;
 }

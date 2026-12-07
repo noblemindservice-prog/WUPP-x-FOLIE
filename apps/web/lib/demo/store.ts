@@ -110,14 +110,25 @@ export function resetStore(): DemoStore {
  * Client hook: the store, and a way to change it.
  *
  * The first render is the seed on both sides of hydration — never what storage happens to hold —
- * and the real store arrives in the effect that follows. The `storage` event keeps a second tab
- * in step, which is how the owner will actually use the board: the shop screen beside the phone.
+ * and the real store arrives in the effect that follows.
+ *
+ * That effect has no dependency array on purpose: it runs after every render, so moving between
+ * the board's screens re-reads what is saved even when the component is not remounted. It cannot
+ * loop, because the state is only replaced when the saved store actually differs. The `storage`
+ * event keeps a second tab in step, which is how the owner will use the board in practice: the
+ * shop screen open beside the phone.
  */
 export function useStore(): [DemoStore, (fn: (s: DemoStore) => DemoStore) => void] {
   const [store, setStore] = useState<DemoStore>(seedStore);
 
+  const sync = useCallback(() => {
+    const next = loadStore();
+    setStore((prev) => (JSON.stringify(prev) === JSON.stringify(next) ? prev : next));
+  }, []);
+
+  useEffect(sync);
+
   useEffect(() => {
-    const sync = () => setStore(loadStore());
     listeners.add(sync);
     const onStorage = (e: StorageEvent) => {
       if (e.key === null || e.key === KEY) {
@@ -126,12 +137,11 @@ export function useStore(): [DemoStore, (fn: (s: DemoStore) => DemoStore) => voi
       }
     };
     window.addEventListener('storage', onStorage);
-    sync();
     return () => {
       listeners.delete(sync);
       window.removeEventListener('storage', onStorage);
     };
-  }, []);
+  }, [sync]);
 
   const update = useCallback((fn: (s: DemoStore) => DemoStore) => {
     saveStore(fn(loadStore()));

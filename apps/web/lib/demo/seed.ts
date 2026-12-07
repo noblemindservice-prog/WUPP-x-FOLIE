@@ -178,7 +178,10 @@ const jobs: Job[] = [
   { id: 'j5', vehicleId: 'v4', kind: 'vollpaket', status: 'geplant', from: day(12), to: day(18) },
 ];
 
-/** Six enquiries over the four states, so every column of the pipeline has something in it. */
+/**
+ * Six enquiries over the four states, so every column of the pipeline has something in it — and
+ * the two newest are booked for today, so the board's Heute screen has a morning to show.
+ */
 const inquiries: Inquiry[] = [
   {
     id: 'q1',
@@ -187,7 +190,7 @@ const inquiries: Inquiry[] = [
     phone: '0176 2200 11',
     vehicle: { make: 'BMW', model: 'M2', year: '2024', plate: 'W-NB 220' },
     wish: 'Vollfolierung in Satin Schwarz, Dach in Glanz schwarz abgesetzt.',
-    slot: at(2, 10, 0),
+    slot: at(0, 10, 0),
     status: 'neu',
     createdAt: at(-1, 18, 42),
   },
@@ -198,7 +201,7 @@ const inquiries: Inquiry[] = [
     phone: '0176 2200 12',
     vehicle: { make: 'VW', model: 'T6 California', year: '2019', plate: 'W-CF 601' },
     wish: 'Teilfolierung: Front, Spiegel und Heckklappe. Zwei Farben zur Auswahl.',
-    slot: at(3, 14, 30),
+    slot: at(0, 14, 30),
     status: 'neu',
     createdAt: at(-1, 9, 15),
   },

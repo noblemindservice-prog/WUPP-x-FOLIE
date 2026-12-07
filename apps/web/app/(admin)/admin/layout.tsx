@@ -3,6 +3,7 @@ import { Gate } from '@/components/admin/Gate';
 import { AdminShell } from '@/components/admin/AdminNav';
 import '@/styles/app-shell.css';
 import '@/styles/admin.css';
+import '@/styles/board.css';
 
 /**
  * The board. Not a page of the website: no marketing shell, no smooth scroll, no intro, and
