@@ -36,6 +36,7 @@ export const de = {
     services: { title: 'Leistungen', lede: 'Was wir im Studio machen.' },
     gallery: { title: 'Galerie', lede: 'Ausgewählte Arbeiten.' },
     about: { title: 'Über uns', lede: 'Das Studio im Tal.' },
+    booking: { title: 'Termin', lede: 'Besichtigung vereinbaren — kostenlos und unverbindlich.' },
     notFound: {
       title: 'Seite nicht gefunden',
       body: 'Diese Seite gibt es nicht — oder nicht mehr.',

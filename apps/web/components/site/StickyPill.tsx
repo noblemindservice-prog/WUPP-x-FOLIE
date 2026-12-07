@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
+import { usePathname } from 'next/navigation';
 import { gsap } from '@/lib/motion/gsap';
 import { getScrollVelocity } from '@/lib/motion/scroll';
 import { prefersReducedMotion } from '@/lib/motion/useReducedMotion';
@@ -11,9 +12,12 @@ import { TransitionLink } from '@/components/motion/PageTransition';
 export function StickyPill() {
   const { sticky } = useContent();
   const ref = useRef<HTMLDivElement>(null);
+  const pathname = usePathname();
+  // On the booking page itself the pill would only point at the page you are reading.
+  const onTarget = pathname === sticky.href;
 
   useEffect(() => {
-    if (prefersReducedMotion()) return;
+    if (onTarget || prefersReducedMotion()) return;
     const el = ref.current!;
     let hidden = false;
     let stillFrames = 0;
@@ -35,7 +39,9 @@ export function StickyPill() {
     };
     gsap.ticker.add(tick);
     return () => gsap.ticker.remove(tick);
-  }, []);
+  }, [onTarget]);
+
+  if (onTarget) return null;
 
   // data-intro-reveal sits on the link, not the wrapper: GSAP moves the wrapper and a CSS
   // animation's final transform would otherwise override it.

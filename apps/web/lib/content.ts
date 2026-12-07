@@ -115,6 +115,54 @@ export interface Content {
     /** shown in place of the week when the studio has not published its hours */
     hoursUnknown: string;
   };
+  booking: {
+    marker: { text: string; label: string };
+    title: string;
+    lede: string;
+    priceNote: string;
+    steps: [string, string, string];
+    service: { heading: string; hint: string };
+    slot: {
+      heading: string;
+      hint: string;
+      /** shown instead of `hint` while the studio has published no opening hours */
+      wishHint: string;
+      noneToday: string;
+      callbackLabel: string;
+      prev: string;
+      next: string;
+    };
+    vehicle: {
+      heading: string;
+      hint: string;
+      make: string;
+      model: string;
+      year: string;
+      plate: string;
+      colour: string;
+      notes: string;
+      notesHint: string;
+      contact: string;
+      name: string;
+      email: string;
+      phone: string;
+      phoneHint: string;
+      submit: string;
+      required: string;
+      invalidEmail: string;
+    };
+    summary: { heading: string; service: string; slot: string; slotOpen: string; price: string };
+    success: {
+      heading: string;
+      body: string;
+      reference: string;
+      mail: string;
+      mailSubject: string;
+      /** only rendered once lib/demo/shop.ts carries a WhatsApp number */
+      whatsapp: string;
+      home: string;
+    };
+  };
   sticky: { label: string; href: string };
 }
 
@@ -378,6 +426,63 @@ const de: Content = {
     closed: 'geschlossen',
     hoursUnknown: 'Öffnungszeiten auf Anfrage',
   },
+  booking: {
+    marker: { text: 'Besichtigung', label: 'TERMIN' },
+    title: 'Auto ansehen lassen',
+    lede: 'Wir sehen uns Ihr Fahrzeug an, besprechen Folie und Farbe und sagen Ihnen danach verbindlich, was Ihr Wunsch kostet. Die Besichtigung selbst ist kostenlos.',
+    priceNote:
+      'Kein Preis im Netz: eine Folierung hängt an Fahrzeug, Zustand und Folie. Deshalb erst ansehen, dann Angebot.',
+    steps: ['Leistung', 'Termin', 'Fahrzeug'],
+    service: {
+      heading: 'Worum geht es?',
+      hint: 'Eine Auswahl genügt — alles Weitere klären wir vor Ort.',
+    },
+    slot: {
+      heading: 'Wann passt es Ihnen?',
+      hint: 'Freie Zeiten für eine halbe Stunde Besichtigung.',
+      wishHint:
+        'Unsere Öffnungszeiten stehen hier noch nicht. Nennen Sie uns Ihren Wunschtermin — wir bestätigen ihn kurz darauf.',
+      noneToday: 'An diesem Tag ist nichts frei.',
+      callbackLabel: 'Lieber zurückrufen lassen',
+      prev: 'Frühere Tage',
+      next: 'Spätere Tage',
+    },
+    vehicle: {
+      heading: 'Ihr Fahrzeug',
+      hint: 'Damit wir den Aufwand realistisch einschätzen können.',
+      make: 'Marke',
+      model: 'Modell',
+      year: 'Baujahr',
+      plate: 'Kennzeichen',
+      colour: 'Wunschfarbe',
+      notes: 'Ihre Nachricht',
+      notesHint: 'Besonderheiten, Vorschäden, Wünsche — alles, was uns hilft.',
+      contact: 'Wie erreichen wir Sie?',
+      name: 'Name',
+      email: 'E-Mail',
+      phone: 'Telefon',
+      phoneHint: 'Freiwillig. Mit Nummer geht es meist schneller.',
+      submit: 'Anfrage senden',
+      required: 'Bitte ausfüllen.',
+      invalidEmail: 'Bitte eine gültige E-Mail-Adresse.',
+    },
+    summary: {
+      heading: 'Ihre Anfrage',
+      service: 'Leistung',
+      slot: 'Termin',
+      slotOpen: 'noch offen',
+      price: 'Preis auf Anfrage',
+    },
+    success: {
+      heading: 'Anfrage ist da',
+      body: 'Wir melden uns und bestätigen den Termin. Bringen Sie das Fahrzeug bitte sauber mit — auf trockener, staubfreier Oberfläche sehen wir mehr.',
+      reference: 'Ihre Referenz',
+      mail: 'Anfrage per E-Mail nachsenden',
+      mailSubject: 'Besichtigung',
+      whatsapp: 'Per WhatsApp schreiben',
+      home: 'Zurück zur Startseite',
+    },
+  },
   sticky: { label: 'Besichtigung buchen', href: '/termin' },
 };
 
@@ -615,6 +720,63 @@ const en: Content = {
     headings: { nav: 'Navigation', contact: 'Contact', hours: 'Opening hours', social: 'Social' },
     closed: 'closed',
     hoursUnknown: 'Opening hours on request',
+  },
+  booking: {
+    marker: { text: 'Inspection', label: 'BOOKING' },
+    title: 'Have your car looked at',
+    lede: 'We look the car over, talk film and colour, and then tell you exactly what your idea costs. The look itself is free.',
+    priceNote:
+      'No price list here: a wrap depends on the car, its condition and the film. So we look first and quote after.',
+    steps: ['Service', 'Time', 'Vehicle'],
+    service: {
+      heading: 'What is it about?',
+      hint: 'One choice is enough — we settle the rest in the studio.',
+    },
+    slot: {
+      heading: 'When suits you?',
+      hint: 'Free times for a half-hour look at the car.',
+      wishHint:
+        'Our opening hours are not published here yet. Tell us when you would like to come and we will confirm it shortly.',
+      noneToday: 'Nothing free on this day.',
+      callbackLabel: 'Rather be called back',
+      prev: 'Earlier days',
+      next: 'Later days',
+    },
+    vehicle: {
+      heading: 'Your vehicle',
+      hint: 'So we can judge the work honestly.',
+      make: 'Make',
+      model: 'Model',
+      year: 'Year',
+      plate: 'Registration',
+      colour: 'Colour you want',
+      notes: 'Your message',
+      notesHint: 'Anything that helps: quirks, earlier damage, what you have in mind.',
+      contact: 'How do we reach you?',
+      name: 'Name',
+      email: 'E-mail',
+      phone: 'Phone',
+      phoneHint: 'Optional. A number usually makes it quicker.',
+      submit: 'Send request',
+      required: 'Please fill this in.',
+      invalidEmail: 'Please use a valid e-mail address.',
+    },
+    summary: {
+      heading: 'Your request',
+      service: 'Service',
+      slot: 'Time',
+      slotOpen: 'still open',
+      price: 'Price on request',
+    },
+    success: {
+      heading: 'Request received',
+      body: 'We will be in touch and confirm the time. Please bring the car clean — a dry, dust-free surface shows us more.',
+      reference: 'Your reference',
+      mail: 'Send the request by e-mail as well',
+      mailSubject: 'Inspection',
+      whatsapp: 'Write on WhatsApp',
+      home: 'Back to the home page',
+    },
   },
   sticky: { label: 'Book an inspection', href: '/termin' },
 };

@@ -4,6 +4,7 @@
 @import '../styles/hero.css';
 @import '../styles/sections.css';
 @import '../styles/pages.css';
+@import '../styles/booking.css';
 @import '../styles/reveal.css';
 
 @theme inline {
@@ -121,7 +122,9 @@ html.lenis body {
 .surface-ink {
   background: var(--ink);
   color: var(--text-on-ink);
+  --surface: var(--ink);
   --hair: var(--hair-on-ink);
+  --hair-2: rgba(255, 255, 255, 0.26);
   --text-2: var(--text-on-ink-2);
   --text-3: var(--text-on-ink-3);
   --accent: var(--lime);
@@ -130,7 +133,9 @@ html.lenis body {
 .surface-paper {
   background: var(--paper);
   color: var(--text-on-paper);
+  --surface: var(--paper);
   --hair: var(--hair-on-paper);
+  --hair-2: rgba(10, 10, 10, 0.2);
   --text-2: var(--text-on-paper-2);
   --text-3: rgba(10, 10, 10, 0.45);
   --accent: var(--lime-ink);
@@ -248,6 +253,9 @@ html.lenis body {
 }
 .display-md {
   font-size: clamp(36px, 3.9vw, 56px);
+}
+.display-sm {
+  font-size: clamp(24px, 2.4vw, 34px);
 }
 .about-headline {
   font-size: clamp(34px, 5vw, 72px);

@@ -31,6 +31,7 @@ export const en: Dict = {
     services: { title: 'Services', lede: 'What we do in the studio.' },
     gallery: { title: 'Gallery', lede: 'Selected work.' },
     about: { title: 'About', lede: 'The studio in the valley.' },
+    booking: { title: 'Booking', lede: 'Arrange an inspection — free, and with nothing owed.' },
     notFound: {
       title: 'Page not found',
       body: 'This page does not exist — or does not any more.',
