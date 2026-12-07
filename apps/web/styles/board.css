@@ -1,0 +1,516 @@
+/* ================================================================ the board's own screens
+   Heute, Kalender, Anfragen, Fahrzeuge, Umsatz, Einstellungen — inside the app shell, so every
+   colour here comes from the shell's --ap-* tokens and nothing re-declares a palette. Dense and
+   still: a tool the studio reads in a hurry, with no motion in it. */
+
+.bd-lede {
+  color: var(--ap-text-2);
+  font-size: 13px;
+  margin: 0 0 4px;
+}
+
+.bd-cols {
+  display: grid;
+  gap: 16px;
+}
+@media (min-width: 900px) {
+  .bd-cols {
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+  }
+}
+
+.bd-col {
+  background: var(--ap-card);
+  border: 1px solid var(--ap-line);
+  border-radius: var(--ap-radius);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.bd-col-h {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 12px;
+}
+.bd-col-h h2 {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.bd-none {
+  color: var(--ap-text-2);
+  font-size: 13px;
+  margin: 0;
+}
+
+.bd-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.bd-card {
+  border: 1px solid var(--ap-line);
+  border-radius: 10px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.bd-card-h {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.bd-card-h strong {
+  font-family: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  font-weight: 600;
+  font-size: 15px;
+  letter-spacing: 0.02em;
+}
+.bd-card-sub {
+  margin: 0;
+  font-size: 14px;
+}
+.bd-card .ap-xs,
+.bd-card .bd-wish-full {
+  margin: 0;
+}
+.bd-wish-full {
+  font-size: 13px;
+  color: var(--ap-text-2);
+}
+
+.bd-link {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* ---- status word: the row's own text, never a button label -------------------------------- */
+.bd-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--ap-chip-bg);
+  color: var(--ap-chip-fg);
+  font-size: 11px;
+  line-height: 1.6;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+.bd-tag::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.5;
+}
+.bd-tag[data-status='in_arbeit']::before,
+.bd-tag[data-status='angebot']::before {
+  background: var(--ap-warn);
+  opacity: 1;
+}
+.bd-tag[data-status='fertig']::before,
+.bd-tag[data-status='beauftragt']::before {
+  background: var(--ap-ok);
+  opacity: 1;
+}
+.bd-tag[data-status='neu']::before {
+  background: var(--ap-accent);
+  opacity: 1;
+}
+
+/* ---- buttons ------------------------------------------------------------------------------ */
+.bd-btn {
+  align-self: flex-start;
+  margin-top: 4px;
+  min-height: 36px;
+  padding: 0 12px;
+  border: 1px solid var(--ap-outline);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--ap-text);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+}
+.bd-btn:hover {
+  background: var(--ap-chip-bg);
+}
+.bd-btn:focus-visible {
+  outline: 2px solid var(--ap-accent);
+  outline-offset: 2px;
+}
+.bd-btn.is-sm {
+  margin-top: 0;
+  min-height: 30px;
+  padding: 0 10px;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+/* ---- the fortnight calendar --------------------------------------------------------------- */
+.bd-cal {
+  background: var(--ap-card);
+  border: 1px solid var(--ap-line);
+  border-radius: var(--ap-radius);
+  padding: 12px;
+  overflow-x: auto;
+}
+.bd-cal-head,
+.bd-cal-body {
+  display: grid;
+  grid-template-columns: repeat(var(--bd-days), minmax(44px, 1fr));
+  min-width: 100%;
+}
+.bd-cal-head {
+  border-bottom: 1px solid var(--ap-line);
+  padding-bottom: 6px;
+  margin-bottom: 8px;
+}
+.bd-cal-day {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  font-size: 11px;
+  color: var(--ap-text-2);
+  border-left: 1px solid var(--ap-line-2);
+  padding: 2px 2px 0;
+}
+.bd-cal-day:first-child {
+  border-left: 0;
+}
+.bd-cal-day em {
+  font-style: normal;
+  font-weight: 600;
+  color: var(--ap-text);
+}
+.bd-cal-day[data-today] {
+  color: var(--ap-accent-text);
+}
+.bd-cal-day[data-today] em {
+  color: var(--ap-accent-text);
+}
+.bd-cal-body {
+  grid-auto-rows: minmax(52px, auto);
+  row-gap: 8px;
+  background-image: repeating-linear-gradient(
+    to right,
+    var(--ap-line-2) 0 1px,
+    transparent 1px calc(100% / var(--bd-days))
+  );
+}
+.bd-bar {
+  min-width: 0;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--ap-line);
+  border-left: 3px solid var(--ap-accent);
+  background: var(--ap-chip-bg);
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  overflow: hidden;
+}
+.bd-bar strong,
+.bd-bar span,
+.bd-bar em {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.bd-bar strong {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+.bd-bar span {
+  font-size: 12px;
+  color: var(--ap-text-2);
+}
+.bd-bar em {
+  font-style: normal;
+  font-size: 11px;
+  color: var(--ap-text-2);
+}
+.bd-bar[data-status='in_arbeit'] {
+  border-left-color: var(--ap-warn);
+}
+.bd-bar[data-status='fertig'] {
+  border-left-color: var(--ap-ok);
+}
+/* a job that began before the window, or runs past it, is cut off flat on that side */
+.bd-bar[data-clipped-start] {
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+  border-left-style: dashed;
+}
+.bd-bar[data-clipped-end] {
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+  border-right-style: dashed;
+}
+
+/* ---- tables -------------------------------------------------------------------------------- */
+.bd-table-wrap {
+  overflow-x: auto;
+  margin: 0 -16px -16px;
+  padding: 0 16px 16px;
+}
+/* Fixed layout: the columns keep their share whatever the copy does, and a long wish or e-mail
+   is cut with an ellipsis instead of pushing the status out past the card's edge. */
+.bd-table {
+  width: 100%;
+  min-width: 820px;
+  table-layout: fixed;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+.bd-table th:nth-child(1) {
+  width: 11%;
+}
+.bd-table th:nth-child(2) {
+  width: 18%;
+}
+.bd-table th:nth-child(3) {
+  width: 15%;
+}
+.bd-table th:nth-child(4) {
+  width: 10%;
+}
+.bd-table th:nth-child(5) {
+  width: 12%;
+}
+.bd-table th:nth-child(6) {
+  width: 18%;
+}
+.bd-table th:nth-child(7) {
+  width: 16%;
+}
+.bd-table td {
+  overflow: hidden;
+}
+.bd-table th,
+.bd-table td {
+  text-align: left;
+  vertical-align: top;
+  padding: 10px 12px 10px 0;
+  border-bottom: 1px solid var(--ap-line-2);
+}
+.bd-table th {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ap-text-2);
+  border-bottom-color: var(--ap-line);
+  white-space: nowrap;
+}
+.bd-table tr:last-child td {
+  border-bottom: 0;
+}
+.bd-table td:last-child,
+.bd-table th:last-child {
+  padding-right: 0;
+}
+.bd-cell-sub {
+  display: block;
+  font-size: 12px;
+  color: var(--ap-text-2);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.bd-cell-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+.bd-nowrap {
+  white-space: nowrap;
+  /* With a fixed table, a long model name used to run straight into the plate beside it. */
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.bd-wish {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--ap-text-2);
+}
+
+/* ---- the vehicle file ---------------------------------------------------------------------- */
+.bd-grid {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.bd-card.is-link {
+  background: var(--ap-card);
+  text-decoration: none;
+  color: inherit;
+  height: 100%;
+}
+.bd-card.is-link:hover {
+  border-color: var(--ap-outline);
+}
+.bd-card.is-link:focus-visible {
+  outline: 2px solid var(--ap-accent);
+  outline-offset: 2px;
+}
+
+.bd-dl {
+  display: grid;
+  grid-template-columns: minmax(96px, auto) 1fr;
+  gap: 6px 16px;
+  margin: 0;
+  font-size: 14px;
+}
+.bd-dl dt {
+  color: var(--ap-text-2);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  align-self: center;
+}
+.bd-dl dd {
+  margin: 0;
+}
+
+.bd-shots {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.bd-shot {
+  margin: 0;
+  font-size: 12px;
+  color: var(--ap-text-2);
+}
+.bd-shot-box {
+  aspect-ratio: 4 / 3;
+  border: 1px dashed var(--ap-line);
+  border-radius: 10px;
+  background: var(--ap-closed);
+  margin-bottom: 6px;
+}
+
+/* ---- settings ------------------------------------------------------------------------------ */
+.bd-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.bd-form-row {
+  display: grid;
+  grid-template-columns: minmax(90px, 1fr) 2fr;
+  gap: 12px;
+}
+.bd-hours {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.bd-hours-row {
+  display: grid;
+  grid-template-columns: minmax(84px, auto) 1fr 1fr;
+  align-items: center;
+  gap: 10px;
+}
+.bd-hours-day {
+  font-size: 14px;
+}
+/* The column heads carry "von" and "bis" once; each field keeps its own label for a screen
+   reader, where it reads as the day it belongs to. */
+.bd-hours-row .ap-field-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.bd-hours-head span {
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ap-text-2);
+}
+.bd-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 16px;
+  flex-wrap: wrap;
+}
+.bd-actions .bd-btn {
+  margin-top: 0;
+}
+.bd-btn.is-primary {
+  margin-top: 0;
+  background: var(--ap-primary-bg);
+  color: var(--ap-primary-fg);
+  border-color: var(--ap-primary-bg);
+}
+.bd-btn.is-primary:hover {
+  background: #1d1d1d;
+}
+/* The armed reset: it reads as the one button on this screen that destroys something. */
+.bd-btn.is-warn {
+  margin-top: 0;
+  border-color: var(--ap-warn);
+  color: var(--ap-warn-text);
+  font-weight: 600;
+}
+.bd-btn.is-warn:hover {
+  background: color-mix(in srgb, var(--ap-warn) 12%, transparent);
+}
+.bd-saved {
+  font-size: 13px;
+  color: var(--ap-ok-text);
+}
+
+/* ---- the three figures --------------------------------------------------------------------- */
+.bd-kpis {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+.bd-kpi {
+  background: var(--ap-card);
+  border: 1px solid var(--ap-line);
+  border-radius: var(--ap-radius);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.bd-kpi-value {
+  font-family: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  font-size: 34px;
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+.bd-kpi-label {
+  font-size: 14px;
+  font-weight: 500;
+}

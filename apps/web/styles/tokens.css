@@ -1,0 +1,67 @@
+/* WUPP × FOLIE — design tokens.
+   Structure inherited from the source build; the palette is the studio's own.
+
+   Two accents, not one. The brand lime scores 10.9:1 on ink and 1.6:1 on paper, so it is a
+   dark-surface colour and nothing else. Light surfaces get --lime-ink, which clears 4.5:1 on
+   paper. lib/contrast.test.ts holds both to those numbers. */
+:root {
+  /* colour */
+  --ink: #0a0a0a;
+  --ink-2: #121212;
+  --paper: #f2f3f1;
+  --lime: #8fd400; /* dark surfaces only */
+  --lime-bright: #a6ec1f; /* hover, on dark */
+  --lime-ink: #527a00; /* light surfaces only */
+  --white: #ffffff;
+
+  --hair-on-paper: rgba(10, 10, 10, 0.08);
+  --hair-on-ink: rgba(255, 255, 255, 0.1);
+
+  --text-on-ink: #ffffff;
+  --text-on-ink-2: rgba(255, 255, 255, 0.65);
+  --text-on-ink-3: rgba(255, 255, 255, 0.55);
+  --text-on-paper: #0a0a0a;
+  --text-on-paper-2: rgba(10, 10, 10, 0.6);
+  --text-undeveloped: rgba(10, 10, 10, 0.18);
+
+  /* the logo's metallic wordmark, for display headings on ink */
+  --chrome: linear-gradient(
+    180deg,
+    #ffffff 0%,
+    #e2e5ea 20%,
+    #a9afb9 46%,
+    #f4f5f7 56%,
+    #8f95a1 74%,
+    #d4d7dd 100%
+  );
+  --lime-glow: rgba(143, 212, 0, 0.55);
+
+  /* layout */
+  --gutter: clamp(20px, 4.45vw, 64px);
+  --nav-h: 96px;
+  --pin-top: 96px;
+  --overlap: 12vh;
+
+  /* type */
+  --track-display: -0.04em;
+  --track-tight: -0.03em;
+  --track-label: 0.12em;
+  --track-wordmark-sub: 0.3em;
+
+  /* motion */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out-quart: cubic-bezier(0.76, 0, 0.24, 1);
+  --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 0.2s;
+  --dur-hover: 0.25s;
+  --dur-reveal: 0.8s;
+}
+
+/* The chrome treatment the logo uses, available to display headings on dark surfaces. */
+.chrome {
+  background: var(--chrome);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}

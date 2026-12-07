@@ -1,0 +1,316 @@
+/* ---------------------------------------------------------------- hero */
+.hero {
+  position: relative;
+  /* one viewport of content + the 12 vh the paper sheet slides over (MOTION-SPEC §7) */
+  min-height: calc(100svh + var(--overlap));
+  padding-bottom: var(--overlap);
+  overflow: hidden;
+  isolation: isolate;
+  z-index: 1;
+}
+/* The ping-pong waves video is the only background layer (+ vignette + 5 % grain). */
+.hero-video-wrap {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  will-change: transform;
+}
+.hero-video-wrap video,
+.hero-video-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.04);
+}
+.hero.vignette::before,
+.hero.grain::after {
+  z-index: 1;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  padding-top: calc(var(--nav-h) + 4vh);
+  padding-bottom: 24px;
+}
+.hero-top {
+  color: var(--text-on-ink-3);
+}
+/* four labels across the 12 columns: the studio, the city, the trade, the year */
+.hero-top > span:nth-child(1) {
+  grid-column: 1 / span 3;
+}
+.hero-top > span:nth-child(2) {
+  grid-column: 4 / span 3;
+}
+.hero-top > span:nth-child(3) {
+  grid-column: 7 / span 3;
+}
+.hero-top > span:nth-child(4) {
+  grid-column: 10 / span 3;
+}
+
+.hero-wordmark-wrap {
+  position: relative;
+  margin-top: 3.5vh;
+  margin-left: calc(var(--gutter) * 1.4);
+  width: max-content;
+  max-width: 100%;
+  transform-origin: 50% 60%;
+}
+.hero-wordmark {
+  position: relative;
+  display: block;
+  font-family: var(--font-black);
+  font-weight: 400;
+  /* "WUPP × FOLIE" is twelve characters where the source build's mark was four, so the
+     type scale is a third of the original: the line still fills the viewport edge to edge. */
+  font-size: clamp(30px, 11.1vw, 178px);
+  line-height: 0.82;
+  letter-spacing: -0.04em;
+  color: #fff;
+  white-space: nowrap;
+}
+/* letters + ® + BARBER share one box so both sit relative to the last letter */
+.hero-wordmark-text {
+  position: relative;
+  display: inline-block;
+}
+.hero-wordmark-sub {
+  position: absolute;
+  right: 0.04em; /* right edge = right edge of the "N" (trailing tracking removed) */
+  top: calc(100% + 8px);
+  font-size: 12px;
+  line-height: 1;
+  letter-spacing: var(--track-wordmark-sub);
+  color: #fff;
+  font-weight: 600;
+  font-family: var(--font-sans);
+}
+.hero-script {
+  position: absolute;
+  /* under the wordmark on the left; the sub-line sits on the same row, hard right */
+  left: 0;
+  bottom: 0;
+  transform: translateY(118%);
+  font-size: clamp(19px, 2.5vw, 38px);
+  line-height: 1;
+  white-space: nowrap;
+  color: var(--lime);
+  pointer-events: none;
+}
+
+.hero-body {
+  margin-top: clamp(40px, 7.5vh, 88px);
+}
+.hero-sub {
+  grid-column: 5 / span 4;
+  max-width: 44ch;
+  color: rgba(255, 255, 255, 0.85);
+}
+.hero-cta {
+  margin-top: 40px;
+  align-items: center;
+}
+.hero-cta .btn {
+  grid-column: 5 / span 4;
+  width: 100%;
+  max-width: 400px;
+}
+.hero-reviews {
+  grid-column: 9 / span 4;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.hero-avatars {
+  display: flex;
+}
+.hero-avatars span {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 2px solid var(--ink);
+  background: #6b6b6b;
+  margin-left: -10px;
+  display: grid;
+  place-items: center;
+  font-size: 9px;
+  font-weight: 600;
+}
+.hero-avatars span:first-child {
+  margin-left: 0;
+}
+.hero-avatars span:nth-child(2) {
+  background: #8a8a8a;
+}
+.hero-avatars span:nth-child(3) {
+  background: #a3a3a3;
+}
+.hero-avatars span.is-count {
+  background: var(--ink);
+  border-color: rgba(255, 255, 255, 0.6);
+  color: #fff;
+}
+.hero-rating {
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  font-weight: 600;
+  text-transform: uppercase;
+  line-height: 1.5;
+}
+.hero-rating .stars {
+  color: var(--lime);
+  letter-spacing: 0;
+  margin-right: 4px;
+}
+.hero-rating small {
+  display: block;
+  color: var(--text-on-ink-3);
+  font-size: 10px;
+}
+
+.hero-bottom {
+  margin-top: auto;
+  padding-top: 40px;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  align-items: center;
+  gap: 24px;
+}
+.hero-social {
+  grid-column: 1 / span 2;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  color: #fff;
+}
+.hero-social-icons {
+  display: flex;
+  gap: 12px;
+}
+.hero-social-icons a {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+}
+.hero-stay {
+  font-size: 10px;
+  line-height: 1.2;
+  letter-spacing: 0.12em;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+.hero-marquee {
+  grid-column: 3 / span 10;
+  color: var(--text-on-ink-3);
+}
+.hero-marquee .marquee-item {
+  padding-inline: 48px;
+}
+
+.hero-scroll-hint {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 3;
+  width: 34px;
+  height: 3px;
+  background: rgba(255, 255, 255, 0.35);
+  overflow: hidden;
+}
+.hero-scroll-hint::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: #fff;
+  transform-origin: left;
+  animation: hint-sweep 1.6s var(--ease-in-out-quart) infinite;
+}
+@keyframes hint-sweep {
+  0% {
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+  50% {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+  51% {
+    transform-origin: right;
+  }
+  100% {
+    transform: scaleX(0);
+    transform-origin: right;
+  }
+}
+
+/* scramble letters */
+.sc-letter {
+  position: relative;
+  display: inline-block;
+}
+.sc-ghost {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  mix-blend-mode: difference;
+  color: #fff;
+  will-change: transform, filter;
+}
+
+@media (max-width: 767px) {
+  .hero-top > span:nth-child(2),
+  .hero-top > span:nth-child(3),
+  .hero-top > span:nth-child(4) {
+    display: none;
+  }
+  .hero-top > span:nth-child(1) {
+    grid-column: 1 / -1;
+  }
+  .hero-wordmark-wrap {
+    margin-left: 0;
+    margin-top: 6vh;
+  }
+  .hero-wordmark {
+    /* twelve characters, not four: it still has to fit one line inside the gutter */
+    font-size: 12.3vw;
+  }
+  /* the fixed header carries the same line two rows above; here it would collide with the
+     script, and the screen reader still gets it from the sr-only copy in the markup */
+  .hero-wordmark-sub {
+    display: none;
+  }
+  .hero-script {
+    left: 0;
+    font-size: 5.6vw;
+    transform: translateY(128%);
+  }
+  .hero-sub,
+  .hero-cta .btn,
+  .hero-reviews {
+    grid-column: 1 / -1;
+  }
+  .hero-reviews {
+    margin-top: 20px;
+  }
+  .hero-social {
+    grid-column: 1 / -1;
+  }
+  .hero-marquee {
+    grid-column: 1 / -1;
+  }
+  .hero-content {
+    padding-bottom: 88px;
+  }
+  .hero-scroll-hint {
+    display: none;
+  }
+}

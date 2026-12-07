@@ -1,0 +1,374 @@
+/* ------------------------------------------------------- booking (/termin)
+   The request page: service, time, car. The visual language is the rest of the site's —
+   hairlines on paper, mono labels, lime-ink accents — with one rule of its own: no figure
+   appears anywhere, because a wrap is quoted after the car has been seen. */
+
+.book {
+  padding-top: 10vh;
+  padding-bottom: 14vh;
+}
+.book-grid {
+  position: relative;
+  row-gap: 48px;
+}
+.book-note {
+  grid-column: 1 / 5;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.6;
+  border-top: 1px solid var(--hair);
+  padding-top: 16px;
+}
+.book-flow {
+  grid-column: 5 / 13;
+  display: flex;
+  flex-direction: column;
+  gap: 64px;
+}
+
+/* ----------------------------------------------------------- step rail */
+.book-steps {
+  display: flex;
+  gap: 28px;
+  border-bottom: 1px solid var(--hair);
+  padding-bottom: 14px;
+}
+.book-steps-item {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.book-steps-item[data-state='todo'] {
+  color: var(--text-undeveloped);
+}
+.book-steps-item[data-state='now'] {
+  color: var(--accent);
+}
+.book-steps-n {
+  font-size: 10px;
+  opacity: 0.7;
+}
+
+.book-step-title {
+  margin-bottom: 8px;
+}
+.book-step-hint {
+  max-width: 52ch;
+  margin-bottom: 28px;
+}
+
+/* ------------------------------------------------------ service choice */
+/* Hairlines are drawn by the cards themselves (top + left), with the list closing the frame on
+   the right and bottom. A grid-gap-over-a-grey-background would paint the empty cell left by an
+   odd number of services as a grey block. */
+.book-pick-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-right: 1px solid var(--hair);
+  border-bottom: 1px solid var(--hair);
+}
+.book-pick-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  height: 100%;
+  padding: 22px 22px 24px;
+  text-align: left;
+  background: var(--surface);
+  border-top: 1px solid var(--hair);
+  border-left: 1px solid var(--hair);
+  transition:
+    background-color var(--dur-hover) ease-out,
+    color var(--dur-hover) ease-out;
+}
+.book-pick-name {
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: var(--track-tight);
+}
+.book-pick-desc {
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--text-2);
+}
+.book-pick-card[data-active='true'] {
+  background: var(--ink);
+  color: var(--text-on-ink);
+}
+.book-pick-card[data-active='true'] .book-pick-desc {
+  color: var(--text-on-ink-2);
+}
+@media (hover: hover) {
+  .book-pick-card:hover {
+    background: rgba(10, 10, 10, 0.04);
+  }
+  .book-pick-card[data-active='true']:hover {
+    background: var(--ink-2);
+  }
+}
+
+/* ------------------------------------------------------------- slots */
+.slot-strip {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+  border: 1px solid var(--hair);
+}
+.slot-nav {
+  width: 40px;
+  flex: none;
+  font-size: 18px;
+  line-height: 1;
+  color: var(--text-2);
+}
+.slot-nav:disabled {
+  color: var(--text-undeveloped);
+}
+.slot-days {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  flex: 1 1 auto;
+}
+.slot-day {
+  width: 100%;
+  padding: 14px 4px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  border-left: 1px solid var(--hair);
+  transition: background-color var(--dur-hover) ease-out;
+}
+.slot-days > li:first-child .slot-day {
+  border-left: 0;
+}
+.slot-day:disabled {
+  color: var(--text-undeveloped);
+}
+.slot-day[data-active='true'] {
+  background: var(--ink);
+  color: var(--text-on-ink);
+}
+@media (hover: hover) {
+  .slot-day:not(:disabled):not([data-active='true']):hover {
+    background: rgba(10, 10, 10, 0.05);
+  }
+}
+
+.slot-times {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 20px;
+}
+.slot-time {
+  padding: 10px 16px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  border: 1px solid var(--hair-2);
+  border-radius: 999px;
+  transition:
+    background-color var(--dur-hover) ease-out,
+    border-color var(--dur-hover) ease-out,
+    color var(--dur-hover) ease-out;
+}
+.slot-time[data-active='true'] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-fg);
+}
+@media (hover: hover) {
+  .slot-time:not([data-active='true']):hover {
+    border-color: var(--text-on-paper);
+  }
+}
+.slot-empty {
+  margin-top: 20px;
+}
+.slot-callback {
+  align-self: flex-start;
+  margin-top: 24px;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  color: var(--text-2);
+}
+
+/* -------------------------------------------------------------- form */
+.book-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px 24px;
+}
+.book-fields-wide {
+  grid-template-columns: 1fr;
+  margin-top: 24px;
+}
+.book-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.book-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-2);
+}
+.book-input {
+  width: 100%;
+  padding: 12px 0;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--hair-2);
+  font-size: 15px;
+  color: inherit;
+  transition: border-color var(--dur-hover) ease-out;
+}
+.book-input:focus {
+  outline: none;
+  border-bottom-color: var(--accent);
+}
+.book-input[aria-invalid='true'] {
+  border-bottom-color: #b00020;
+}
+.book-hint,
+.book-error {
+  font-size: 11px;
+  line-height: 1.5;
+}
+.book-hint {
+  color: var(--text-2);
+}
+.book-error {
+  color: #b00020;
+}
+.book-sub-title {
+  margin: 40px 0 20px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  border-top: 1px solid var(--hair);
+  padding-top: 20px;
+}
+.book-submit {
+  margin-top: 36px;
+  align-self: flex-start;
+}
+
+/* ---------------------------------------------------------- summary */
+.book-bar {
+  position: sticky;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 16px 20px;
+  background: var(--ink);
+  color: var(--text-on-ink);
+  border-radius: 4px;
+}
+.book-bar-rows {
+  display: flex;
+  gap: 32px;
+  min-width: 0;
+}
+.book-bar-rows dt {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-on-ink-3);
+}
+.book-bar-rows dd {
+  font-size: 13px;
+  margin-top: 2px;
+}
+.book-bar-price {
+  flex: none;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--lime);
+}
+
+/* ------------------------------------------------------------- done */
+.book-done {
+  grid-column: 5 / 13;
+}
+.book-done-body {
+  margin-top: 20px;
+  max-width: 52ch;
+}
+.book-ref {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin-top: 32px;
+  border-top: 1px solid var(--hair);
+  padding-top: 20px;
+}
+.book-ref-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-2);
+}
+.book-ref-code {
+  font-family: var(--font-mono);
+  font-size: 22px;
+  letter-spacing: 0.06em;
+}
+.book-done-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 20px;
+  margin-top: 36px;
+}
+.book-done-note {
+  margin-top: 28px;
+  max-width: 52ch;
+  border-left: 1px solid var(--hair);
+  padding-left: 16px;
+  color: var(--text-2);
+}
+.book-done-home {
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+@media (max-width: 900px) {
+  .book-note,
+  .book-flow,
+  .book-done {
+    grid-column: 1 / -1;
+  }
+  .book-pick-list,
+  .book-fields {
+    grid-template-columns: 1fr;
+  }
+  .slot-days {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .slot-days > li:nth-child(n + 5) {
+    display: none;
+  }
+  .book-bar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+}
