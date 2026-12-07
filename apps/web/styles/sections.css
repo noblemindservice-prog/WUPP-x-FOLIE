@@ -240,10 +240,6 @@ html.js .develop:not(.is-ready) {
 .svc-list li:first-child {
   padding-top: 0;
 }
-.svc-price {
-  font-weight: 500;
-  white-space: nowrap;
-}
 .svc-cta {
   display: inline-block;
   margin-top: 20px;
@@ -394,10 +390,6 @@ html.js .develop:not(.is-ready) {
 .pkg-btn {
   margin-top: 32px;
   width: 100%;
-}
-.pkg-note {
-  margin-top: 24px;
-  color: var(--text-2);
 }
 @media (max-width: 1023px) {
   .pkg {

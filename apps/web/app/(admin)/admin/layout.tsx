@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { Gate } from '@/components/admin/Gate';
 import { AdminShell } from '@/components/admin/AdminNav';
 import '@/styles/app-shell.css';
-import '@/styles/admin.css';
+import '@/styles/gate.css';
 import '@/styles/board.css';
 
 /**
