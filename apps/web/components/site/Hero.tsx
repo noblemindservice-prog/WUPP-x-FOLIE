@@ -49,10 +49,16 @@ export function Hero({ reviews }: { reviews: { rating: number; count: number } |
       });
 
       const hint = el.querySelector('.hero-scroll-hint');
+      // A plain flag, not `once: true`: a trigger created past its own start kills itself from
+      // inside its first refresh, and GSAP 3.15's trigger list does not survive that.
+      let hintHidden = false;
       const st = ScrollTrigger.create({
         start: 20,
-        once: true,
-        onEnter: () => gsap.to(hint, { opacity: 0, duration: 0.4 }),
+        onEnter: () => {
+          if (hintHidden) return;
+          hintHidden = true;
+          gsap.to(hint, { opacity: 0, duration: 0.4 });
+        },
       });
       return () => st.kill();
     },

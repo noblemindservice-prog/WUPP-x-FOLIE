@@ -26,7 +26,7 @@ export function GridLines({
           scaleY: 1,
           duration: 1.2,
           stagger: 0.04,
-          scrollTrigger: { trigger: ref.current, start: 'top 90%', once: true },
+          scrollTrigger: { trigger: ref.current, start: 'top 90%' },
         },
       );
       return () => ScrollTrigger.getAll().forEach((t) => t.trigger === ref.current && t.kill());

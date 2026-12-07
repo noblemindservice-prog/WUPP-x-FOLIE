@@ -31,7 +31,7 @@ export function Highlights() {
           duration: 0.9,
           stagger: 0.08,
           ease: EASE.outExpo,
-          scrollTrigger: { trigger: '.reel-head', start: 'top 80%', once: true },
+          scrollTrigger: { trigger: '.reel-head', start: 'top 80%' },
         },
       );
       gsap.fromTo(
@@ -43,7 +43,7 @@ export function Highlights() {
           duration: 0.7,
           stagger: 0.08,
           ease: EASE.outExpo,
-          scrollTrigger: { trigger: '.reel-head', start: 'top 75%', once: true },
+          scrollTrigger: { trigger: '.reel-head', start: 'top 75%' },
         },
       );
     },

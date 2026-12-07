@@ -32,7 +32,7 @@ export function Sheet({ children, className = '', id, z, overlap = true, ariaLab
           y: 0,
           opacity: 1,
           duration: 0.9,
-          scrollTrigger: { trigger: ref.current, start: 'top 98%', once: true },
+          scrollTrigger: { trigger: ref.current, start: 'top 98%' },
         },
       );
     },

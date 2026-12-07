@@ -24,7 +24,7 @@ export function Packages() {
       const cards = gsap.utils.toArray<HTMLElement>('.pkg');
       const tl = gsap.timeline({
         defaults: { ease: EASE.outExpo },
-        scrollTrigger: { trigger: '.pkg-cards', start: 'top 80%', once: true },
+        scrollTrigger: { trigger: '.pkg-cards', start: 'top 80%' },
       });
       cards.forEach((card, i) => {
         const at = i * 0.12 - (card.dataset.style === 'popular' ? 0.05 : 0);
@@ -50,7 +50,7 @@ export function Packages() {
           duration: 0.8,
           stagger: 0.1,
           ease: EASE.outExpo,
-          scrollTrigger: { trigger: '.pkg-head', start: 'top 85%', once: true },
+          scrollTrigger: { trigger: '.pkg-head', start: 'top 85%' },
         },
       );
     },

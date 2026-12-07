@@ -110,7 +110,7 @@ function GalleryCard({ card, index }: { card: Card; index: number }) {
           clipPath: 'inset(0 0 0% 0)',
           duration: 1,
           ease: EASE.inOutQuart,
-          scrollTrigger: { trigger: '.gcard-frame', start: 'top 85%', once: true },
+          scrollTrigger: { trigger: '.gcard-frame', start: 'top 85%' },
         },
       );
       gsap.fromTo(
@@ -122,7 +122,7 @@ function GalleryCard({ card, index }: { card: Card; index: number }) {
           duration: 0.7,
           stagger: 0.06,
           ease: EASE.outExpo,
-          scrollTrigger: { trigger: '.gcard-frame', start: 'top 80%', once: true },
+          scrollTrigger: { trigger: '.gcard-frame', start: 'top 80%' },
         },
       );
     },

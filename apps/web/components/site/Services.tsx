@@ -78,7 +78,7 @@ function ServiceBlock({ block }: { block: Block }) {
 
       const tl = gsap.timeline({
         defaults: { ease: EASE.outExpo },
-        scrollTrigger: { trigger: el, start: 'top 80%', once: true },
+        scrollTrigger: { trigger: el, start: 'top 80%' },
       });
       tl.fromTo(
         '.svc-line',

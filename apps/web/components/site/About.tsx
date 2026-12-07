@@ -69,7 +69,7 @@ export function About({ withMarker = true }: { withMarker?: boolean }) {
           y: 0,
           duration: 0.6,
           stagger: 0.1,
-          scrollTrigger: { trigger: '.about-copy', start: 'top 85%', once: true },
+          scrollTrigger: { trigger: '.about-copy', start: 'top 85%' },
         },
       );
       gsap.fromTo(
@@ -79,7 +79,7 @@ export function About({ withMarker = true }: { withMarker?: boolean }) {
           opacity: 1,
           duration: 0.6,
           stagger: 0.08,
-          scrollTrigger: { trigger: el, start: 'top 70%', once: true },
+          scrollTrigger: { trigger: el, start: 'top 70%' },
         },
       );
     },
