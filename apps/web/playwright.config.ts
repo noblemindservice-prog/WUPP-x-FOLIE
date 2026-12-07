@@ -14,20 +14,26 @@ export default defineConfig({
   reporter: process.env.CI ? [['github'], ['html', { open: 'never' }]] : 'list',
   use: {
     baseURL,
+    // The pinned @playwright/test wants a Chromium build this machine does not carry; CI and the
+    // container both provide one at PLAYWRIGHT_CHROMIUM_PATH. Unset, Playwright uses its own.
+    launchOptions: process.env.PLAYWRIGHT_CHROMIUM_PATH
+      ? { executablePath: process.env.PLAYWRIGHT_CHROMIUM_PATH }
+      : {},
     trace: 'retain-on-failure',
-    video: 'retain-on-failure',
+    // video needs an ffmpeg build this machine does not carry, and a trace says more
+    video: 'off',
   },
   projects: [
     {
       name: 'desktop',
       use: { ...devices['Desktop Chrome'], viewport: { width: 1440, height: 900 } },
     },
-    // the booking flow writes to the real database; run it once (desktop) so workers don't race for a slot
+    // the board and the booking flow are checked once, on desktop; mobile covers the public pages,
+    // which is where the studio owner will actually look at this
     {
       name: 'mobile',
       use: { ...devices['Pixel 7'] },
-      testIgnore:
-        /(booking|phase3|phase4|ux|screens|calendar|notifications|offers|revenue|insights|digest|retention|waitlist|extras|payments|legal|parfums|screens-umsatz)\.spec\.ts/,
+      testIgnore: /(booking|admin-.*)\.spec\.ts/,
     },
   ],
   webServer: process.env.E2E_BASE_URL
