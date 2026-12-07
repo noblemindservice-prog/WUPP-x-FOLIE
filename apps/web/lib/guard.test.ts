@@ -25,7 +25,8 @@ function sources(): string[] {
     for (const name of entries) {
       const full = join(dir, name);
       if (statSync(full).isDirectory()) walk(full);
-      else if (/\.tsx?$/.test(name) && !full.endsWith('guard.test.ts')) out.push(full);
+      // tests are not shipped, and they must be free to name what they guard against
+      else if (/\.tsx?$/.test(name) && !/\.test\.tsx?$/.test(name)) out.push(full);
     }
   };
   for (const r of ROOTS) walk(join(ROOT, r));
