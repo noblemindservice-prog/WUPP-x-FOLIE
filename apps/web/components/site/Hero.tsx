@@ -1,6 +1,5 @@
 'use client';
 
-import Image from 'next/image';
 import { useEffect, useRef } from 'react';
 import { useGSAP } from '@gsap/react';
 import { gsap, ScrollTrigger } from '@/lib/motion/gsap';
@@ -15,15 +14,20 @@ import { ScrambleText, type ScrambleHandle } from '@/components/motion/ScrambleT
 /**
  * S1 — Hero.
  *
- * The source build ran a muted clip behind the wordmark. This studio delivered photographs,
- * not footage, so the same slot holds a still with the same pointer parallax and the same
- * scroll exit. The entrance is CSS-driven from first paint — see styles/reveal.css.
+ * A muted clip runs behind the wordmark, under the same pointer parallax and the same scroll
+ * exit as everything else in this section. The entrance is CSS-driven from first paint — see
+ * styles/reveal.css.
+ *
+ * The clip never carries `autoPlay`: it is started from an effect instead, so a visitor who
+ * asks for reduced motion is left with the poster — a still frame, not a blank box — and so the
+ * markup the server sends is the same either way.
  */
 export function Hero({ reviews }: { reviews: { rating: number; count: number } | null }) {
   const { hero } = useContent();
   const locale = useLocale();
   const root = useRef<HTMLElement>(null);
   const photoWrap = useRef<HTMLDivElement>(null);
+  const video = useRef<HTMLVideoElement>(null);
   const scramble = useRef<ScrambleHandle>(null);
 
   // Scroll-bound motion: parallax exit + scroll-hint fade.
@@ -99,6 +103,23 @@ export function Hero({ reviews }: { reviews: { rating: number; count: number } |
     };
   }, []);
 
+  // Play only while the section is on screen, and only when motion is welcome. A clip that keeps
+  // decoding behind five screens of scrolled page costs battery for nothing.
+  useEffect(() => {
+    const el = video.current;
+    if (!el) return;
+    if (prefersReducedMotion()) return;
+    const io = new IntersectionObserver(
+      ([e]) => {
+        if (e.isIntersecting) void el.play().catch(() => {});
+        else el.pause();
+      },
+      { threshold: 0.1 },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
   // Pointer parallax ±12 px, lerped at 0.05.
   useEffect(() => {
     const wrap = photoWrap.current;
@@ -125,7 +146,17 @@ export function Hero({ reviews }: { reviews: { rating: number; count: number } |
   return (
     <section ref={root} className="hero surface-ink vignette grain" aria-label="Intro">
       <div ref={photoWrap} className="hero-video-wrap" aria-hidden="true">
-        <Image src={hero.photo} alt="" fill priority sizes="100vw" quality={78} />
+        <video
+          ref={video}
+          data-hero-video
+          src={hero.video}
+          poster={hero.poster}
+          muted
+          loop
+          playsInline
+          preload="auto"
+          disablePictureInPicture
+        />
       </div>
 
       <div className="hero-content container-grid">

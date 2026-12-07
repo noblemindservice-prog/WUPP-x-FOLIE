@@ -36,7 +36,8 @@ export interface Content {
     secondary: string;
     reviewsLabel: string;
     marquee: string[];
-    photo: string;
+    video: string;
+    poster: string;
     photoAlt: string;
   };
   stats: { value: string; unit: string; label: string }[];
@@ -170,6 +171,11 @@ export interface Content {
 }
 
 const media = {
+  /* The clip is the one piece of motion the studio actually has: abstract flowing lines, no
+     footage of anyone's work, so it claims nothing. The poster is its own first frame, which
+     is why the still and the moving picture never jump. */
+  heroVideo: '/media/hero-waves.mp4',
+  heroPoster: '/media/hero-waves-poster.jpg',
   heroPhoto: '/media/wrap-rs7.png',
   wrapRs5: '/media/wrap-rs5.png',
   wrapDetail: '/media/wrap-detail.png',
@@ -197,7 +203,8 @@ const de: Content = {
       'Farbmuster im Studio',
       'Wuppertal',
     ],
-    photo: media.heroPhoto,
+    video: media.heroVideo,
+    poster: media.heroPoster,
     photoAlt: 'Foliertes Fahrzeug im Studio',
   },
   stats: [
@@ -506,7 +513,8 @@ const en: Content = {
       'Samples in the studio',
       'Wuppertal',
     ],
-    photo: media.heroPhoto,
+    video: media.heroVideo,
+    poster: media.heroPoster,
     photoAlt: 'A wrapped car in the studio',
   },
   stats: [
